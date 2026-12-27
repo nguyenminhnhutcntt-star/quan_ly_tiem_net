@@ -1,8 +1,9 @@
 # Cấu hình môi trường local
 /config/config.local.php
 
-# File log
+# File log & trạng thái tạm
 /logs/*.log
+/logs/*.json
 !/logs/.htaccess
 
 # Ảnh upload sản phẩm
@@ -15,7 +16,6 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Công cụ audit & file sao lưu
 .hallmark/
 *.bak
-logs/*.log
-
