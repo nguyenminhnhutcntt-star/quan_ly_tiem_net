@@ -1,0 +1,24 @@
+Options -Indexes
+
+# Điều hướng trang lỗi 403 / 404
+# Lưu ý: Nếu deploy tại thư mục gốc domain (/), đổi thành /403.php và /404.php
+ErrorDocument 403 /quan_ly_tiem_net/403.php
+ErrorDocument 404 /quan_ly_tiem_net/404.php
+
+# Chặn truy cập các file cấu hình, tài liệu nội bộ và dotfiles
+<FilesMatch "^(\.htaccess|\.gitignore|\.env|SPEC\.md|README\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Chặn truy cập thư mục .git nếu có
+    RewriteRule ^\.git - [F,L]
+</IfModule>

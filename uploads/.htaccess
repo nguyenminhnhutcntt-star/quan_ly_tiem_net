@@ -1,0 +1,23 @@
+Options -Indexes
+
+# Tắt PHP engine trong thư mục uploads
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>
+
+# Chặn thực thi và truy cập file script nguy hiểm (.php, .phar, ...)
+<FilesMatch "\.(php[0-9]?|phtml|phar|pl|py|jsp|asp|aspx|htm|html|shtml|sh|cgi)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

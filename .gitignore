@@ -1,0 +1,21 @@
+# Cấu hình môi trường local
+/config/config.local.php
+
+# File log
+/logs/*.log
+!/logs/.htaccess
+
+# Ảnh upload sản phẩm
+/uploads/products/*
+!/uploads/products/.gitkeep
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+.hallmark/
+*.bak
+logs/*.log
+
