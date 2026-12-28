@@ -66,7 +66,7 @@ ob_start();
         </div>
     </div>
 
-    <nav class="nav flex-column px-2 py-3 flex-grow-1 overflow-auto">
+    <nav class="nav flex-column flex-nowrap px-2 py-3 flex-grow-1 overflow-auto">
         <?php if (in_array($role, ['admin', 'thu_ngan'], true)): ?>
             <div class="sidebar-heading">Vận hành</div>
             <?= $renderNavLinks($staffMenus, $activeMenu) ?>
