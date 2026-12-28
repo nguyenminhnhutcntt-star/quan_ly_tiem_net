@@ -348,6 +348,16 @@ require ROOT_PATH . '/includes/header.php';
                                             data-link="<?= e($clientFullLink) ?>">
                                         <i class="bi bi-clipboard"></i> Copy Link
                                     </button>
+                                    <button type="button"
+                                            class="btn btn-outline-dark btn-show-qr"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalQrMay"
+                                            data-link="<?= e($clientFullLink) ?>"
+                                            data-ten="<?= e($may['ten_may']) ?>"
+                                            data-kv="<?= e($may['ten_khu_vuc']) ?>"
+                                            title="Xem & In mã QR máy trạm">
+                                        <i class="bi bi-qr-code"></i> QR
+                                    </button>
                                 </div>
                             </td>
                             <td class="text-muted small"><?= e($may['ghi_chu'] ?? '') ?></td>
@@ -494,8 +504,44 @@ require ROOT_PATH . '/includes/header.php';
     </div>
 </div>
 
+<!-- Modal Mã QR Máy Trạm -->
+<div class="modal fade" id="modalQrMay" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-qr-code-scan me-2 text-primary"></i>
+                    Mã QR Máy <span id="qr_ten_may" class="text-primary"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="small text-muted mb-3">
+                    Khu vực: <strong id="qr_khu_vuc"></strong> &bull; Quét để gọi món &amp; xem giờ chơi
+                </div>
+                <div class="d-inline-block p-3 bg-white border rounded-3 shadow-sm mb-3">
+                    <div id="qrCodeContainer"></div>
+                </div>
+                <div class="small text-muted font-monospace text-break px-2" id="qr_link_text"></div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-primary" id="btnDownloadQr">
+                        <i class="bi bi-download me-1"></i>Tải ảnh QR
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btnPrintQr">
+                        <i class="bi bi-printer me-1"></i>In thẻ dán bàn
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <?php
 $extraScripts = <<<'HTML'
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
 document.querySelectorAll('.btn-copy-link').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -549,6 +595,89 @@ document.querySelectorAll('.btn-edit-may').forEach(function (btn) {
         }
     });
 });
+
+// Tạo mã QR, tải ảnh PNG và in thẻ dán bàn
+(function () {
+    let currentMayName = '';
+    let currentKvName = '';
+
+    function getQrDataUrl() {
+        const container = document.getElementById('qrCodeContainer');
+        if (!container) return '';
+        const canvas = container.querySelector('canvas');
+        if (canvas) return canvas.toDataURL('image/png');
+        const img = container.querySelector('img');
+        return img ? img.src : '';
+    }
+
+    document.querySelectorAll('.btn-show-qr').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const link = this.dataset.link || '';
+            currentMayName = this.dataset.ten || '';
+            currentKvName = this.dataset.kv || '';
+
+            document.getElementById('qr_ten_may').textContent = currentMayName;
+            document.getElementById('qr_khu_vuc').textContent = currentKvName;
+            document.getElementById('qr_link_text').textContent = link;
+
+            const container = document.getElementById('qrCodeContainer');
+            container.innerHTML = '';
+
+            if (typeof QRCode === 'undefined') {
+                container.innerHTML = '<div class="text-danger small p-3">Không tải được thư viện QR (kiểm tra kết nối Internet).</div>';
+                return;
+            }
+
+            new QRCode(container, {
+                text: link,
+                width: 240,
+                height: 240,
+                colorDark: '#0f172a',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        });
+    });
+
+    document.getElementById('btnDownloadQr')?.addEventListener('click', function () {
+        const dataUrl = getQrDataUrl();
+        if (!dataUrl) return;
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = 'qr-' + currentMayName.toLowerCase().replace(/[^a-z0-9_-]/g, '_') + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    });
+
+    document.getElementById('btnPrintQr')?.addEventListener('click', function () {
+        const dataUrl = getQrDataUrl();
+        if (!dataUrl) return;
+        const win = window.open('', '_blank', 'width=420,height=560');
+        if (!win) return;
+
+        const doc = win.document;
+        doc.open();
+        doc.write('<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Thẻ QR</title>'
+            + '<style>body{font-family:system-ui,sans-serif;text-align:center;padding:24px;}'
+            + '.card{border:2px dashed #0f172a;border-radius:16px;padding:20px;max-width:300px;margin:0 auto;}'
+            + 'h1{margin:0 0 4px;font-size:26px;}p{margin:0 0 14px;color:#475569;font-size:14px;}'
+            + 'img{width:220px;height:220px;}'
+            + '.hint{margin-top:12px;font-size:13px;font-weight:600;color:#0284c7;}</style>'
+            + '</head><body><div class="card"><h1 id="pMay"></h1><p id="pKv"></p>'
+            + '<img id="pImg" alt="QR"><div class="hint">Quét mã để gọi món &amp; xem giờ chơi</div>'
+            + '</div></body></html>');
+        doc.close();
+
+        doc.getElementById('pMay').textContent = currentMayName;
+        doc.getElementById('pKv').textContent = currentKvName;
+        doc.getElementById('pImg').src = dataUrl;
+        setTimeout(function () {
+            win.focus();
+            win.print();
+        }, 250);
+    });
+})();
 </script>
 HTML;
 require ROOT_PATH . '/includes/footer.php';
