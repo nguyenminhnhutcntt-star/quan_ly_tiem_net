@@ -56,6 +56,6 @@ _(Mật khẩu mặc định của tất cả tài khoản demo: `password`)_
 
 ## 4. Hướng dẫn cài đặt (XAMPP & Hosting)
 
-1. Import cơ sở dữ liệu vào MySQL/MariaDB (`database/schema.sql` và các bản migration nếu cài mới; hoặc import file `.sql` đã xuất hoàn chỉnh).
+1. Import cơ sở dữ liệu vào MySQL/MariaDB (`database/schema.sql` và các bản migration nếu cài mới; hoặc import file `.sql` đã xuất hoàn chỉnh). Sau khi import database/schema.sql, import tiếp database/bo_sung.sql.
 2. Sao chép `config/config.local.php` (cập nhật `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `BASE_URL`, `APP_ENV`).
 3. Đảm bảo Apache bật `mod_rewrite` / hỗ trợ `.htaccess` để chặn truy cập trực tiếp vào `config/`, `database/`, `includes/`, `services/`, `logs/` và chặn thực thi PHP trong `uploads/`.
