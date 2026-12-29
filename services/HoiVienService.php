@@ -5,6 +5,12 @@
 
 class HoiVienService
 {
+    private const MUC_LEN_HANG = [
+        'bac'  => 500000,
+        'vang' => 2000000,
+        'vip'  => 5000000,
+    ];
+
     private PDO $pdo;
     private AuditService $audit;
 
@@ -428,6 +434,8 @@ class HoiVienService
                 ]);
             }
 
+            $this->capNhatHang($hoiVienId, (string) $hv['hang_thanh_vien']);
+
             if ($ownTx) {
                 $this->pdo->commit();
             }
@@ -447,6 +455,28 @@ class HoiVienService
                 $this->pdo->rollBack();
             }
             throw $e;
+        }
+    }
+
+    private function capNhatHang(int $hoiVienId, string $hangHienTai): void
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT COALESCE(SUM(so_tien), 0) FROM giao_dich WHERE hoi_vien_id = ? AND loai = 'nap_tien'"
+        );
+        $stmt->execute([$hoiVienId]);
+        $tongNap = (float) $stmt->fetchColumn();
+
+        $thuTu = ['thuong', 'bac', 'vang', 'vip'];
+        $hangMoi = $hangHienTai;
+        foreach (self::MUC_LEN_HANG as $hang => $muc) {
+            if ($tongNap >= $muc && array_search($hang, $thuTu, true) > array_search($hangMoi, $thuTu, true)) {
+                $hangMoi = $hang;
+            }
+        }
+
+        if ($hangMoi !== $hangHienTai) {
+            $this->pdo->prepare('UPDATE hoi_vien SET hang_thanh_vien = ? WHERE id = ?')
+                ->execute([$hangMoi, $hoiVienId]);
         }
     }
 
