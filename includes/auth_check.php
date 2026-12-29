@@ -208,11 +208,45 @@ function requireOpenShift(?PDO $pdo = null, ?int $nhanVienId = null): array
 }
 
 /**
- * Xác thực máy trạm client thông qua session đã bind bởi ?pc_token=...
+ * Máy đang chạy phiên chơi gắn với mã QR. Phiên đã kết thúc thì trả về null.
+ */
+function findMachineByQr(PDO $pdo, string $qrToken): ?array
+{
+    $stmt = $pdo->prepare(
+        "SELECT m.*, kv.ten_khu_vuc
+         FROM phien_choi p
+         INNER JOIN may m ON m.id = p.may_id
+         INNER JOIN khu_vuc kv ON kv.id = m.khu_vuc_id
+         WHERE p.qr_token = ? AND p.trang_thai = 'dang_choi'
+           AND m.deleted_at IS NULL AND kv.deleted_at IS NULL
+         LIMIT 1"
+    );
+    $stmt->execute([$qrToken]);
+    return $stmt->fetch() ?: null;
+}
+
+/**
+ * Xác thực máy trạm client thông qua session đã bind bởi ?pc_token=... hoặc ?ma=...
  */
 function requireClientMachine(?PDO $pdo = null): array
 {
     $isApi = defined('IS_API_REQUEST') && IS_API_REQUEST === true;
+
+    $qrToken = (string) ($_SESSION['client_qr'] ?? '');
+    if ($qrToken !== '') {
+        $may = findMachineByQr($pdo ?? getDb(), $qrToken);
+        if ($may) {
+            return $may;
+        }
+        $message = 'Phiên chơi đã kết thúc, mã QR không còn hiệu lực.';
+        if ($isApi && function_exists('apiError')) {
+            apiError($message, 401);
+        }
+        http_response_code(403);
+        echo $message;
+        exit;
+    }
+
     $mayId = (int) ($_SESSION['client_may_id'] ?? 0);
     $pcToken = (string) ($_SESSION['client_pc_token'] ?? '');
 

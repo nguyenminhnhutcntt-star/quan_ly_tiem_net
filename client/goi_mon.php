@@ -388,6 +388,10 @@ $tenQuan = getSetting('ten_quan', APP_NAME, $pdo);
         setInterval(async function () {
             try {
                 const res = await fetch(heartbeatUrl, { headers: { 'Accept': 'application/json' } });
+                if (res.status === 401) {
+                    window.location.href = clientIndexUrl;
+                    return;
+                }
                 if (!res.ok) return;
                 const json = await res.json();
                 if (!json.ok || !json.data) return;

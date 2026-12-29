@@ -4,7 +4,16 @@ require_once dirname(__DIR__) . '/bootstrap.php';
 $tokenParam = isset($_GET['pc_token']) ? trim((string) $_GET['pc_token']) : null;
 $tokenError = '';
 
-if ($tokenParam !== null) {
+if (isset($_GET['ma'])) {
+    unset($_SESSION['client_may_id'], $_SESSION['client_pc_token']);
+    $_SESSION['client_qr'] = trim((string) $_GET['ma']);
+} elseif ($tokenParam !== null) {
+    unset($_SESSION['client_qr']);
+}
+
+$qrToken = (string) ($_SESSION['client_qr'] ?? '');
+
+if ($tokenParam !== null && $qrToken === '') {
     if ($tokenParam === '') {
         unset($_SESSION['client_may_id'], $_SESSION['client_pc_token']);
         $tokenError = 'Mã định danh máy trạm (pc_token) không được để trống.';
@@ -30,7 +39,12 @@ if ($tokenParam !== null) {
 }
 
 $may = null;
-if ($tokenError === '' && !empty($_SESSION['client_may_id']) && !empty($_SESSION['client_pc_token'])) {
+if ($qrToken !== '') {
+    $may = findMachineByQr($pdo, $qrToken);
+    if (!$may) {
+        $tokenError = 'Phiên chơi đã kết thúc, mã QR không còn hiệu lực.';
+    }
+} elseif ($tokenError === '' && !empty($_SESSION['client_may_id']) && !empty($_SESSION['client_pc_token'])) {
     $stmtMay = $pdo->prepare(
         'SELECT m.*, kv.ten_khu_vuc
          FROM may m
@@ -57,7 +71,7 @@ if ($tokenError !== '' || !$may) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>403 - Chưa định danh máy trạm</title>
+        <title>403 - Không truy cập được</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     </head>
@@ -65,7 +79,7 @@ if ($tokenError !== '' || !$may) {
         <div class="card bg-secondary bg-opacity-25 border-danger text-center" style="max-width: 480px; width: 100%;">
             <div class="card-body p-4 p-md-5">
                 <i class="bi bi-pc-display-horizontal text-danger" style="font-size: 4rem;"></i>
-                <h1 class="h4 fw-bold mt-3 text-white">403 - Chưa định danh máy trạm</h1>
+                <h1 class="h4 fw-bold mt-3 text-white">403 - Không truy cập được</h1>
                 <p class="text-light-emphasis mb-0"><?= e($tokenError) ?></p>
             </div>
         </div>
@@ -521,6 +535,10 @@ if ($phien) {
         async function sendHeartbeat() {
             try {
                 const res = await fetch(heartbeatUrl, { headers: { 'Accept': 'application/json' } });
+                if (res.status === 401) {
+                    window.location.reload();
+                    return;
+                }
                 if (!res.ok) return;
                 const json = await res.json();
                 if (!json.ok || !json.data) return;

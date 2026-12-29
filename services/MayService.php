@@ -139,8 +139,8 @@ class MayService
             $stmtInsert = $this->pdo->prepare(
                 "INSERT INTO phien_choi
                  (may_id, ca_mo_id, nv_mo_id, hoi_vien_id, loai_khach, bang_gia_id,
-                  loai_phien, don_gia_snapshot, gio_bat_dau, last_heartbeat, trang_thai)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW(), 'dang_choi')"
+                  loai_phien, don_gia_snapshot, gio_bat_dau, last_heartbeat, trang_thai, qr_token)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW(), 'dang_choi', ?)"
             );
             $stmtInsert->execute([
                 $mayId,
@@ -151,6 +151,7 @@ class MayService
                 $bangGiaId,
                 $loaiPhien,
                 $donGiaSnapshot,
+                bin2hex(random_bytes(16)),
             ]);
             $phienId = (int) $this->pdo->lastInsertId();
 

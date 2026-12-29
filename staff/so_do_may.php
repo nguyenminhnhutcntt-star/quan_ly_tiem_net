@@ -83,7 +83,7 @@ $khuVucRows = $pdo->query(
 $mayRows = $pdo->query(
     "SELECT m.*, kv.ten_khu_vuc,
             p.id AS phien_id, p.loai_khach, p.hoi_vien_id, p.loai_phien,
-            p.don_gia_snapshot, p.gio_bat_dau, p.last_heartbeat,
+            p.don_gia_snapshot, p.gio_bat_dau, p.last_heartbeat, p.qr_token,
             hv.ten_dang_nhap AS hv_username, hv.ho_ten AS hv_ho_ten,
             hv.hang_thanh_vien, hv.so_du_thuc, hv.so_du_km
      FROM may m
@@ -354,7 +354,7 @@ require ROOT_PATH . '/includes/header.php';
                                 <?php endif; ?>
                             </div>
 
-                            <div class="d-flex gap-2 mt-2">
+                            <div class="d-flex gap-1 mt-2">
                                 <?php if ($st === 'trong'): ?>
                                     <button type="button"
                                             class="btn btn-success btn-sm w-100 btn-open-mo-may"
@@ -369,7 +369,7 @@ require ROOT_PATH . '/includes/header.php';
                                     </button>
                                 <?php elseif ($isPlaying && $calc): ?>
                                     <button type="button"
-                                            class="btn btn-outline-primary btn-sm flex-fill btn-open-chuyen-may"
+                                            class="btn btn-outline-primary btn-sm flex-fill px-1 text-nowrap btn-open-chuyen-may"
                                             data-bs-toggle="modal"
                                             data-bs-target="#modalChuyenMay"
                                             data-phien-id="<?= (int) $may['phien_id'] ?>"
@@ -378,7 +378,7 @@ require ROOT_PATH . '/includes/header.php';
                                         <i class="bi bi-arrow-left-right me-1"></i>Chuyển
                                     </button>
                                     <button type="button"
-                                            class="btn btn-danger btn-sm flex-fill btn-open-tat-may"
+                                            class="btn btn-danger btn-sm flex-fill px-1 text-nowrap btn-open-tat-may"
                                             data-bs-toggle="modal"
                                             data-bs-target="#modalTatMay"
                                             data-phien-id="<?= (int) $may['phien_id'] ?>"
@@ -394,6 +394,17 @@ require ROOT_PATH . '/includes/header.php';
                                     </button>
                                 <?php else: ?>
                                     <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled>Bảo trì</button>
+                                <?php endif; ?>
+                                <?php if ($isPlaying && !empty($may['qr_token'])): ?>
+                                    <button type="button"
+                                            class="btn btn-outline-dark btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#modalQrMay"
+                                            data-ten="<?= e($may['ten_may']) ?>"
+                                            data-link="<?= e(fullUrl('client/index.php?ma=' . $may['qr_token'])) ?>"
+                                            title="Mã QR cho khách">
+                                        <i class="bi bi-qr-code"></i>
+                                    </button>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -555,6 +566,27 @@ require ROOT_PATH . '/includes/header.php';
                 <button type="submit" class="btn btn-danger"><i class="bi bi-power me-1"></i>Xác nhận tắt máy &amp; Thu tiền</button>
             </div>
         </form>
+    </div>
+</div>
+
+<!-- Modal Mã QR cho khách -->
+<div class="modal fade" id="modalQrMay" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Mã QR <span id="qr_ten_may" class="text-primary"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div id="qr_box" class="d-inline-block p-2 bg-white border rounded"></div>
+                <div class="small text-muted mt-2">Quét để xem giờ chơi và gọi món</div>
+            </div>
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-outline-primary btn-sm" id="qr_copy">
+                    <i class="bi bi-clipboard me-1"></i>Sao chép link
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -762,6 +794,40 @@ $extraScripts = <<<HTML
     }
 
     setInterval(pollStatus, 5000);
+})();
+</script>
+HTML;
+$extraScripts .= <<<'HTML'
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+    const modal = document.getElementById('modalQrMay');
+    const box = document.getElementById('qr_box');
+    const copyBtn = document.getElementById('qr_copy');
+    let link = '';
+
+    modal.addEventListener('show.bs.modal', function (event) {
+        const btn = event.relatedTarget;
+        link = btn.dataset.link;
+        document.getElementById('qr_ten_may').textContent = btn.dataset.ten;
+        copyBtn.innerHTML = '<i class="bi bi-clipboard me-1"></i>Sao chép link';
+        box.innerHTML = '';
+        if (typeof QRCode === 'undefined') {
+            box.textContent = 'Không tải được thư viện QR.';
+            return;
+        }
+        new QRCode(box, { text: link, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+    });
+
+    copyBtn.addEventListener('click', function () {
+        if (!navigator.clipboard) {
+            prompt('Link máy trạm:', link);
+            return;
+        }
+        navigator.clipboard.writeText(link).then(function () {
+            copyBtn.innerHTML = '<i class="bi bi-check-lg me-1"></i>Đã sao chép';
+        });
+    });
 })();
 </script>
 HTML;

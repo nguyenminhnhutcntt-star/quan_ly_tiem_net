@@ -66,3 +66,10 @@ CREATE TABLE IF NOT EXISTS danh_gia (
     FOREIGN KEY (hoi_vien_id) REFERENCES hoi_vien(id),
     FOREIGN KEY (nhan_vien_phan_hoi_id) REFERENCES nhan_vien(id)
 ) ENGINE=InnoDB;
+
+-- Mã QR riêng cho từng phiên chơi
+ALTER TABLE phien_choi
+    ADD COLUMN IF NOT EXISTS qr_token VARCHAR(32) NULL UNIQUE;
+
+UPDATE phien_choi SET qr_token = MD5(CONCAT(UUID(), RAND(), id))
+WHERE trang_thai = 'dang_choi' AND qr_token IS NULL;
