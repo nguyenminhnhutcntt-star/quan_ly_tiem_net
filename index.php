@@ -123,7 +123,7 @@ foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
 }
 $heroBgStyle = $heroBgRel !== ''
     ? "url('" . e(url($heroBgRel)) . "') center center / cover no-repeat"
-    : "radial-gradient(circle at 75% 35%, rgba(56, 189, 248, 0.14), transparent 55%), #0B0F17";
+    : "radial-gradient(circle at 75% 35%, rgba(226, 185, 111, 0.12), transparent 55%), #0B0F17";
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -133,7 +133,7 @@ $heroBgStyle = $heroBgRel !== ''
     <title><?= e($tenQuan) ?> - Hệ Thống Phòng Máy Cao Cấp</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -151,11 +151,11 @@ $heroBgStyle = $heroBgRel !== ''
             --text-main: #F1F5F9;
             --text-sub: #CBD5E1;
             --text-muted: #94A3B8;
-            --ink-dark: #04101A;
-            --accent: #38BDF8;
-            --accent-hover: #7DD3FC;
-            --accent-soft: rgba(56, 189, 248, 0.12);
-            --accent-border: rgba(56, 189, 248, 0.35);
+            --ink-dark: #0B0F17;
+            --accent: #E2B96F;
+            --accent-hover: #F0CD8A;
+            --accent-soft: rgba(226, 185, 111, 0.12);
+            --accent-border: rgba(226, 185, 111, 0.36);
             --green: #10B981;
             --green-hover: #059669;
             --green-soft: #6EE7B7;
@@ -167,7 +167,7 @@ $heroBgStyle = $heroBgRel !== ''
             --border-strong: rgba(255, 255, 255, 0.16);
             --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.5);
             --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-            --font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+            --font-display: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
             --radius-card: 16px;
             --radius-pill: 999px;
             --radius-btn: 10px;
@@ -188,7 +188,7 @@ $heroBgStyle = $heroBgRel !== ''
         }
 
         ::selection {
-            background: rgba(56, 189, 248, 0.28);
+            background: rgba(226, 185, 111, 0.28);
             color: var(--text-main);
         }
 
@@ -324,14 +324,14 @@ $heroBgStyle = $heroBgRel !== ''
             z-index: 1;
             background:
                 linear-gradient(180deg, rgba(11, 15, 23, 0.32) 0%, rgba(11, 15, 23, 0) 35%, rgba(11, 15, 23, 0.88) 100%),
-                radial-gradient(640px circle at 16% 40%, rgba(56, 189, 248, 0.08), transparent 68%);
+                radial-gradient(640px circle at 16% 40%, rgba(226, 185, 111, 0.07), transparent 68%);
         }
         .hero-headline {
             font-family: var(--font-display);
             font-weight: 700;
-            line-height: 1.04;
-            letter-spacing: -0.03em;
-            font-size: clamp(2.6rem, 5.4vw, 4.75rem);
+            line-height: 0.98;
+            letter-spacing: 0.01em;
+            font-size: clamp(3rem, 6.2vw, 5.25rem);
             color: var(--text-main);
             overflow-wrap: break-word;
             min-width: 0;
@@ -678,6 +678,7 @@ $heroBgStyle = $heroBgRel !== ''
             padding: 12px 0;
             border-bottom: 1px solid var(--border-subtle);
             font-size: 0.94rem;
+            font-variant-numeric: tabular-nums;
             color: var(--text-main);
             min-width: 0;
         }
@@ -693,6 +694,19 @@ $heroBgStyle = $heroBgRel !== ''
             font-weight: 500;
             padding: 4px 10px;
             border-radius: 6px;
+        }
+        .game-more-btn {
+            background: transparent;
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+        }
+        .game-more-btn:hover {
+            background: var(--accent-soft);
         }
         .zone-status-pill {
             --c: var(--green-soft);
@@ -812,7 +826,7 @@ $heroBgStyle = $heroBgRel !== ''
             margin-top: 5px;
         }
         tr.night-row {
-            background: rgba(56, 189, 248, 0.04);
+            background: rgba(226, 185, 111, 0.05);
         }
 
         /* 4. Ưu đãi nạp tiền */
@@ -1144,6 +1158,64 @@ $heroBgStyle = $heroBgRel !== ''
             background: var(--accent-soft);
         }
 
+        /* Floating Contact Dock (dark-glass hairline) */
+        .floating-contact {
+            position: fixed;
+            right: max(16px, env(safe-area-inset-right));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 1030;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .floating-contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 16px;
+            border-radius: var(--radius-pill);
+            background: rgba(11, 15, 23, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-main);
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .floating-contact-btn:hover {
+            border-color: var(--accent-border);
+            background: rgba(18, 24, 36, 0.94);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .floating-contact-btn.is-call i {
+            color: var(--green-soft);
+        }
+        .floating-contact-btn.is-zalo i {
+            color: var(--accent);
+        }
+        @media (max-width: 575.98px) {
+            .floating-contact {
+                flex-direction: row;
+                right: max(12px, env(safe-area-inset-right));
+                bottom: max(12px, env(safe-area-inset-bottom));
+                gap: 6px;
+            }
+            .floating-contact-btn {
+                width: 44px;
+                height: 44px;
+                padding: 0;
+                justify-content: center;
+            }
+            footer#lien-he {
+                padding-bottom: 5.5rem !important;
+            }
+        }
+
         /* Responsive */
         @media (max-width: 575.98px) {
             .table-lounge {
@@ -1469,13 +1541,20 @@ $heroBgStyle = $heroBgRel !== ''
                             <?php endif; ?>
 
                             <?php if (!empty($kv['game_noi_bat'])): ?>
+                                <?php
+                                $allGames = array_values(array_filter(array_map('trim', explode(',', (string) $kv['game_noi_bat']))));
+                                $maxVisibleGames = 4;
+                                $hiddenGameCount = max(0, count($allGames) - $maxVisibleGames);
+                                ?>
                                 <div>
                                     <div class="small text-secondary fw-medium mb-2">Game sẵn sàng</div>
-                                    <div class="d-flex flex-wrap gap-2">
-                                        <?php foreach (explode(',', (string) $kv['game_noi_bat']) as $g): ?>
-                                            <?php $g = trim($g); if ($g === '') continue; ?>
-                                            <span class="game-tag"><?= e($g) ?></span>
+                                    <div class="d-flex flex-wrap gap-2 game-tag-list">
+                                        <?php foreach ($allGames as $gIdx => $g): ?>
+                                            <span class="game-tag<?= $gIdx >= $maxVisibleGames ? ' game-tag-extra d-none' : '' ?>"><?= e($g) ?></span>
                                         <?php endforeach; ?>
+                                        <?php if ($hiddenGameCount > 0): ?>
+                                            <button type="button" class="game-more-btn" data-expand-games>+<?= $hiddenGameCount ?> xem thêm</button>
+                                        <?php endif; ?>
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -1652,12 +1731,14 @@ $heroBgStyle = $heroBgRel !== ''
                 <h2 class="section-title mb-2">Thực đơn Đồ ăn &amp; Thức uống</h2>
                 <p class="text-secondary mb-0">Đặt món trực tiếp trên máy trạm và theo dõi trạng thái giao món theo thời gian thực</p>
             </div>
-            <div class="menu-filter-bar" role="group" aria-label="Lọc danh mục">
-                <button type="button" class="filter-menu-btn active" data-cat="all">Tất cả</button>
-                <?php foreach ($danhMucMap as $catKey => $catLabel): ?>
-                    <button type="button" class="filter-menu-btn" data-cat="<?= e($catKey) ?>"><?= e($catLabel) ?></button>
-                <?php endforeach; ?>
-            </div>
+            <?php if (count($danhMucMap) > 1): ?>
+                <div class="menu-filter-bar" role="group" aria-label="Lọc danh mục">
+                    <button type="button" class="filter-menu-btn active" data-cat="all">Tất cả</button>
+                    <?php foreach ($danhMucMap as $catKey => $catLabel): ?>
+                        <button type="button" class="filter-menu-btn" data-cat="<?= e($catKey) ?>"><?= e($catLabel) ?></button>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
 
         <div class="bistro-grid" id="menuGrid">
@@ -1850,8 +1931,36 @@ $reviews = $pdo->query(
     </div>
 </footer>
 
+<?php if ($telHref !== '' || $linkZalo !== ''): ?>
+    <div class="floating-contact" aria-label="Liên hệ nhanh">
+        <?php if ($telHref !== ''): ?>
+            <a href="<?= e($telHref) ?>" class="floating-contact-btn is-call" aria-label="Gọi hotline">
+                <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+                <span class="d-none d-sm-inline">Hotline</span>
+            </a>
+        <?php endif; ?>
+        <?php if ($linkZalo !== ''): ?>
+            <a href="<?= e($linkZalo) ?>" target="_blank" rel="noopener" class="floating-contact-btn is-zalo" aria-label="Chat Zalo">
+                <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                <span class="d-none d-sm-inline">Zalo</span>
+            </a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
+// Mở rộng danh sách game ẩn trong tab khu vực
+document.querySelectorAll('[data-expand-games]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        const list = this.closest('.game-tag-list');
+        if (!list) return;
+        list.querySelectorAll('.game-tag-extra').forEach(function (tag) {
+            tag.classList.remove('d-none');
+        });
+        this.remove();
+    });
+});
 // Chuyển tab khu vực phòng máy
 document.querySelectorAll('.zone-tab-btn').forEach(function (tab) {
     tab.addEventListener('click', function () {
