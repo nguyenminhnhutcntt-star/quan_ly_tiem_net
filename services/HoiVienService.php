@@ -603,7 +603,7 @@ class HoiVienService
             return ['tru_km' => 0.0, 'tru_thuc' => 0.0, 'tong_tru' => 0.0];
         }
 
-        if (!in_array($loaiGd, ['tien_gio', 'do_an'], true)) {
+        if (!in_array($loaiGd, ['tien_gio', 'do_an', 'dat_coc'], true)) {
             throw new InvalidArgumentException('Loại giao dịch trừ tiền không hợp lệ.');
         }
 

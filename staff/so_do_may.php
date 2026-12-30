@@ -7,6 +7,7 @@ $ca = requireOpenShift($pdo, (int) $user['id']);
 $mayService = new MayService($pdo);
 $bangGiaService = new BangGiaService($pdo);
 $hoiVienService = new HoiVienService($pdo);
+$datMayService = new DatMayService($pdo);
 
 if (isPost()) {
     requireCsrf();
@@ -50,6 +51,12 @@ if (isPost()) {
             $closedId = $mayService->tatMay($phienId, (int) $ca['id'], (int) $user['id'], $hinhThucThu);
             setFlash('success', 'Đã tắt máy và thanh toán hoàn tất cho phiên #' . $closedId . '.');
             redirect('staff/so_do_may.php?closed_phien=' . $closedId);
+        }
+
+        if ($action === 'huy_dat') {
+            $datMayService->huy((int) ($_POST['dat_id'] ?? 0), null, (int) $user['id']);
+            setFlash('success', 'Đã hủy đơn đặt máy và hoàn cọc cho hội viên.');
+            redirect('staff/so_do_may.php');
         }
 
         if ($action === 'xu_ly_ho_tro') {
@@ -247,6 +254,33 @@ require ROOT_PATH . '/includes/header.php';
         </div>
     </div>
 </div>
+
+<?php $donDatList = $datMayService->danhSachCho(); ?>
+<?php if ($donDatList !== []): ?>
+    <div class="card border-primary shadow-sm mb-4">
+        <div class="card-header bg-primary-subtle py-2 fw-bold text-primary-emphasis">
+            <i class="bi bi-calendar-check me-1"></i>Máy được đặt trước (<?= count($donDatList) ?>)
+        </div>
+        <div class="list-group list-group-flush">
+            <?php foreach ($donDatList as $don): ?>
+                <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge bg-dark me-1"><?= e($don['ten_may']) ?></span>
+                        <strong><?= e(formatDateTime($don['gio_den'], 'H:i d/m')) ?></strong>
+                        &middot; <?= e($don['ho_ten']) ?> (<?= e($don['so_dien_thoai'] ?? '') ?>)
+                        &middot; cọc <?= e(formatVND($don['tien_coc'])) ?>
+                    </div>
+                    <form method="post" class="d-inline" onsubmit="return confirm('Hủy đơn và hoàn cọc?')">
+                        <?= csrfField() ?>
+                        <input type="hidden" name="action" value="huy_dat">
+                        <input type="hidden" name="dat_id" value="<?= (int) $don['id'] ?>">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Hủy, hoàn cọc</button>
+                    </form>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+<?php endif; ?>
 
 <!-- Sơ đồ máy theo từng khu vực -->
 <?php foreach ($machinesByKv as $kvId => $group): ?>

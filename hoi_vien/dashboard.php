@@ -307,7 +307,7 @@ require __DIR__ . '/_header.php';
                             <tr><td colspan="3" class="text-center text-muted py-3">Chưa có giao dịch nào.</td></tr>
                         <?php else: ?>
                             <?php foreach ($recentGds as $gd): ?>
-                                <?php $isPlus = in_array($gd['loai'], ['nap_tien', 'tang_khuyen_mai', 'hoan_tien'], true); ?>
+                                <?php $isPlus = in_array($gd['loai'], ['nap_tien', 'tang_khuyen_mai', 'hoan_tien', 'hoan_coc'], true); ?>
                                 <tr>
                                     <td><?= e(formatDateTime((string) $gd['created_at'], 'H:i d/m')) ?></td>
                                     <td><?= e($gd['ghi_chu'] ?: $gd['loai']) ?></td>

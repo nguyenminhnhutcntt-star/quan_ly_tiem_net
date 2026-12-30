@@ -8,6 +8,7 @@ $pageTitle = $pageTitle ?? 'Cổng Hội Viên';
 
 $menus = [
     ['key' => 'dashboard',    'label' => 'Tổng quan',    'icon' => 'bi-wallet2',       'href' => 'hoi_vien/dashboard.php'],
+    ['key' => 'dat_may',      'label' => 'Đặt máy',      'icon' => 'bi-calendar-plus', 'href' => 'hoi_vien/dat_may.php'],
     ['key' => 'nap_tien_qr',  'label' => 'Nạp tiền QR',  'icon' => 'bi-qr-code-scan',  'href' => 'hoi_vien/nap_tien_qr.php'],
     ['key' => 'lich_su_nap',  'label' => 'Lịch sử nạp',  'icon' => 'bi-cash-stack',    'href' => 'hoi_vien/lich_su_nap.php'],
     ['key' => 'lich_su_choi', 'label' => 'Lịch sử chơi', 'icon' => 'bi-clock-history', 'href' => 'hoi_vien/lich_su_choi.php'],

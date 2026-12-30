@@ -64,6 +64,12 @@ class MayService
                 throw new RuntimeException('Khu vực của máy này đang ngưng hoạt động.');
             }
 
+            $datMay = new DatMayService($this->pdo);
+            $datMay->kiemTraGiuMay($mayId, $loaiKhach === 'hoi_vien' ? $hoiVienId : null);
+            if ($loaiKhach === 'hoi_vien' && $hoiVienId) {
+                $datMay->nhanMay($hoiVienId, $nvMoId);
+            }
+
             // 2) Kiểm tra hội viên nếu là khách hội viên
             if ($loaiKhach === 'hoi_vien') {
                 if (!$hoiVienId || $hoiVienId <= 0) {
@@ -214,6 +220,8 @@ class MayService
             if ($stmtNewMay->rowCount() === 0) {
                 throw new RuntimeException('Máy đích không trống hoặc đang bảo trì.');
             }
+
+            (new DatMayService($this->pdo))->kiemTraGiuMay($mayMoiId, (int) $phien['hoi_vien_id'] ?: null);
 
             $this->pdo->prepare("UPDATE may SET trang_thai = 'trong' WHERE id = ?")
                 ->execute([$mayCuId]);

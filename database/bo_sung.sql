@@ -73,3 +73,23 @@ ALTER TABLE phien_choi
 
 UPDATE phien_choi SET qr_token = MD5(CONCAT(UUID(), RAND(), id))
 WHERE trang_thai = 'dang_choi' AND qr_token IS NULL;
+
+-- Đặt máy trước có đặt cọc
+ALTER TABLE giao_dich
+    MODIFY loai ENUM('nap_tien', 'tang_khuyen_mai', 'tien_gio', 'do_an', 'hoan_tien', 'dat_coc', 'hoan_coc') NOT NULL;
+
+CREATE TABLE IF NOT EXISTS dat_may (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    hoi_vien_id INT NOT NULL,
+    may_id INT NOT NULL,
+    gio_den DATETIME NOT NULL,
+    tien_coc DECIMAL(15, 2) NOT NULL,
+    coc_thuc DECIMAL(15, 2) NOT NULL DEFAULT 0,
+    coc_km DECIMAL(15, 2) NOT NULL DEFAULT 0,
+    trang_thai ENUM('cho_den', 'da_nhan', 'da_huy', 'qua_han') NOT NULL DEFAULT 'cho_den',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    may_dang_giu INT AS (IF(trang_thai = 'cho_den', may_id, NULL)) STORED UNIQUE,
+    hv_dang_giu INT AS (IF(trang_thai = 'cho_den', hoi_vien_id, NULL)) STORED UNIQUE,
+    FOREIGN KEY (hoi_vien_id) REFERENCES hoi_vien(id),
+    FOREIGN KEY (may_id) REFERENCES may(id)
+) ENGINE=InnoDB;

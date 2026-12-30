@@ -1,0 +1,239 @@
+<?php
+
+class DatMayService
+{
+    public const PHUT_GIU_TRUOC = 60;
+    public const PHUT_CHO_TRE = 15;
+    public const PHUT_HUY_MIEN_PHI = 30;
+    public const GIO_DAT_TOI_DA = 24;
+
+    private PDO $pdo;
+
+    public function __construct(PDO $pdo)
+    {
+        $this->pdo = $pdo;
+    }
+
+    public function danhSachMay(): array
+    {
+        $rows = $this->pdo->query(
+            "SELECT m.id, m.ten_may, m.khu_vuc_id, kv.ten_khu_vuc
+             FROM may m
+             INNER JOIN khu_vuc kv ON kv.id = m.khu_vuc_id
+             WHERE m.deleted_at IS NULL AND m.trang_thai <> 'bao_tri'
+               AND kv.deleted_at IS NULL AND kv.trang_thai = 'hoat_dong'
+               AND m.id NOT IN (SELECT may_id FROM dat_may WHERE trang_thai = 'cho_den')
+             ORDER BY kv.id, m.id"
+        )->fetchAll();
+
+        foreach ($rows as &$row) {
+            $row['tien_coc'] = $this->tienCoc((int) $row['khu_vuc_id']);
+        }
+
+        return $rows;
+    }
+
+    public function tienCoc(int $khuVucId): float
+    {
+        $rule = (new BangGiaService($this->pdo))->layDonGiaTheoGio($khuVucId, 'hoi_vien');
+
+        return $rule ? (float) $rule['don_gia'] : 0.0;
+    }
+
+    public function datMay(int $hoiVienId, int $mayId, string $gioDen): void
+    {
+        $gio = strtotime($gioDen);
+        if ($gio === false || $gio < time() + 15 * 60 || $gio > time() + self::GIO_DAT_TOI_DA * 3600) {
+            throw new InvalidArgumentException('Giờ đến phải cách hiện tại từ 15 phút đến 24 giờ.');
+        }
+
+        $this->xuLyQuaHan();
+        $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare('SELECT * FROM may WHERE id = ? AND deleted_at IS NULL FOR UPDATE');
+            $stmt->execute([$mayId]);
+            $may = $stmt->fetch();
+            if (!$may || $may['trang_thai'] === 'bao_tri') {
+                throw new RuntimeException('Máy này hiện không nhận đặt trước.');
+            }
+            if ($may['trang_thai'] === 'dang_su_dung' && $gio < time() + self::PHUT_GIU_TRUOC * 60) {
+                throw new RuntimeException('Máy đang có người chơi, vui lòng chọn giờ đến sau ít nhất 1 tiếng hoặc chọn máy khác.');
+            }
+            if ($this->layDonCho('may_id', $mayId)) {
+                throw new RuntimeException('Máy này đã có người đặt.');
+            }
+            if ($this->layDonCho('hoi_vien_id', $hoiVienId)) {
+                throw new RuntimeException('Bạn đang có một đơn đặt máy chưa dùng.');
+            }
+
+            $stmt = $this->pdo->prepare("SELECT id FROM phien_choi WHERE hoi_vien_id = ? AND trang_thai = 'dang_choi'");
+            $stmt->execute([$hoiVienId]);
+            if ($stmt->fetch()) {
+                throw new RuntimeException('Bạn đang chơi tại quán nên không cần đặt trước.');
+            }
+
+            $tienCoc = $this->tienCoc((int) $may['khu_vuc_id']);
+            if ($tienCoc <= 0) {
+                throw new RuntimeException('Khu vực này chưa có bảng giá.');
+            }
+
+            $this->pdo->prepare('INSERT INTO dat_may (hoi_vien_id, may_id, gio_den, tien_coc) VALUES (?, ?, ?, ?)')
+                ->execute([$hoiVienId, $mayId, date('Y-m-d H:i:00', $gio), $tienCoc]);
+            $datId = (int) $this->pdo->lastInsertId();
+
+            $tru = (new HoiVienService($this->pdo))->truTienTaiKhoan(
+                $hoiVienId,
+                $tienCoc,
+                null,
+                null,
+                'dat_coc',
+                'dat_may',
+                $datId,
+                'Đặt cọc giữ máy ' . $may['ten_may']
+            );
+
+            $this->pdo->prepare('UPDATE dat_may SET coc_thuc = ?, coc_km = ? WHERE id = ?')
+                ->execute([$tru['tru_thuc'], $tru['tru_km'], $datId]);
+
+            $this->pdo->commit();
+        } catch (Throwable $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
+     * Hội viên hủy trễ sẽ mất cọc; thu ngân hủy thì luôn hoàn cọc.
+     * Trả về true nếu cọc được hoàn.
+     */
+    public function huy(int $datId, ?int $hoiVienId = null, ?int $nhanVienId = null): bool
+    {
+        $this->xuLyQuaHan();
+        $this->pdo->beginTransaction();
+        try {
+            $don = $this->layDonCho('id', $datId);
+            if (!$don || ($hoiVienId !== null && (int) $don['hoi_vien_id'] !== $hoiVienId)) {
+                throw new RuntimeException('Đơn đặt máy không còn hiệu lực.');
+            }
+
+            $hoan = $hoiVienId === null
+                || strtotime($don['gio_den']) - time() >= self::PHUT_HUY_MIEN_PHI * 60;
+
+            if ($hoan) {
+                $this->hoanCoc($don, $nhanVienId);
+            }
+            $this->pdo->prepare("UPDATE dat_may SET trang_thai = 'da_huy' WHERE id = ?")->execute([$datId]);
+            if ($nhanVienId !== null) {
+                (new AuditService($this->pdo))->ghiNhatKy($nhanVienId, currentUserRole() ?? 'thu_ngan', 'HUY_DAT_MAY', 'dat_may', $datId);
+            }
+
+            $this->pdo->commit();
+            return $hoan;
+        } catch (Throwable $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
+     * Gọi bên trong transaction mở máy hoặc chuyển máy.
+     */
+    public function kiemTraGiuMay(int $mayId, ?int $hoiVienId): void
+    {
+        $this->xuLyQuaHan();
+
+        $don = $this->layDonCho('may_id', $mayId);
+        if ($don
+            && (int) $don['hoi_vien_id'] !== (int) $hoiVienId
+            && strtotime($don['gio_den']) - time() <= self::PHUT_GIU_TRUOC * 60
+        ) {
+            throw new RuntimeException('Máy đã được đặt trước lúc ' . date('H:i', strtotime($don['gio_den'])) . '.');
+        }
+    }
+
+    public function nhanMay(int $hoiVienId, int $nhanVienId): void
+    {
+        $don = $this->layDonCho('hoi_vien_id', $hoiVienId);
+        if ($don) {
+            $this->hoanCoc($don, $nhanVienId);
+            $this->pdo->prepare("UPDATE dat_may SET trang_thai = 'da_nhan' WHERE id = ?")->execute([$don['id']]);
+        }
+    }
+
+    public function xuLyQuaHan(): void
+    {
+        $this->pdo->exec(
+            "UPDATE dat_may SET trang_thai = 'qua_han'
+             WHERE trang_thai = 'cho_den' AND gio_den < NOW() - INTERVAL " . self::PHUT_CHO_TRE . ' MINUTE'
+        );
+    }
+
+    public function danhSachCho(): array
+    {
+        $this->xuLyQuaHan();
+
+        return $this->pdo->query(
+            "SELECT d.*, m.ten_may, hv.ho_ten, hv.so_dien_thoai
+             FROM dat_may d
+             INNER JOIN may m ON m.id = d.may_id
+             INNER JOIN hoi_vien hv ON hv.id = d.hoi_vien_id
+             WHERE d.trang_thai = 'cho_den'
+             ORDER BY d.gio_den"
+        )->fetchAll();
+    }
+
+    public function lichSu(int $hoiVienId): array
+    {
+        $this->xuLyQuaHan();
+
+        $stmt = $this->pdo->prepare(
+            'SELECT d.*, m.ten_may
+             FROM dat_may d
+             INNER JOIN may m ON m.id = d.may_id
+             WHERE d.hoi_vien_id = ?
+             ORDER BY d.id DESC
+             LIMIT 10'
+        );
+        $stmt->execute([$hoiVienId]);
+
+        return $stmt->fetchAll();
+    }
+
+    private function layDonCho(string $cot, int $giaTri): ?array
+    {
+        $stmt = $this->pdo->prepare("SELECT * FROM dat_may WHERE {$cot} = ? AND trang_thai = 'cho_den' FOR UPDATE");
+        $stmt->execute([$giaTri]);
+
+        return $stmt->fetch() ?: null;
+    }
+
+    private function hoanCoc(array $don, ?int $nhanVienId): void
+    {
+        $stmt = $this->pdo->prepare('SELECT so_du_thuc, so_du_km FROM hoi_vien WHERE id = ? FOR UPDATE');
+        $stmt->execute([$don['hoi_vien_id']]);
+        $hv = $stmt->fetch();
+
+        $thuc = (float) $hv['so_du_thuc'];
+        $km = (float) $hv['so_du_km'];
+        $insert = $this->pdo->prepare(
+            "INSERT INTO giao_dich
+             (hoi_vien_id, nhan_vien_id, loai, phuong_thuc, so_tien, thuc_truoc, thuc_sau, km_truoc, km_sau,
+              tham_chieu_loai, tham_chieu_id, ghi_chu)
+             VALUES (?, ?, 'hoan_coc', ?, ?, ?, ?, ?, ?, 'dat_may', ?, 'Hoàn cọc giữ máy')"
+        );
+
+        foreach (['so_du_thuc' => (float) $don['coc_thuc'], 'so_du_km' => (float) $don['coc_km']] as $vi => $tien) {
+            if ($tien <= 0) {
+                continue;
+            }
+            $thucSau = $vi === 'so_du_thuc' ? $thuc + $tien : $thuc;
+            $kmSau = $vi === 'so_du_km' ? $km + $tien : $km;
+            $insert->execute([$don['hoi_vien_id'], $nhanVienId, $vi, $tien, $thuc, $thucSau, $km, $kmSau, $don['id']]);
+            $thuc = $thucSau;
+            $km = $kmSau;
+        }
+
+        $this->pdo->prepare('UPDATE hoi_vien SET so_du_thuc = ?, so_du_km = ? WHERE id = ?')
+            ->execute([$thuc, $km, $don['hoi_vien_id']]);
+    }
+}

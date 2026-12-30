@@ -21,7 +21,7 @@ if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $denNgay)) {
 $where = ['DATE(gd.created_at) BETWEEN ? AND ?'];
 $params = [$tuNgay, $denNgay];
 
-if (in_array($loai, ['nap_tien', 'tang_khuyen_mai', 'tien_gio', 'do_an', 'hoan_tien'], true)) {
+if (in_array($loai, ['nap_tien', 'tang_khuyen_mai', 'tien_gio', 'do_an', 'hoan_tien', 'dat_coc', 'hoan_coc'], true)) {
     $where[] = 'gd.loai = ?';
     $params[] = $loai;
 }
@@ -81,6 +81,8 @@ $loaiLabels = [
     'tien_gio'        => ['text-bg-primary', 'Tiền giờ'],
     'do_an'           => ['text-bg-warning', 'Đồ ăn / DV'],
     'hoan_tien'       => ['text-bg-danger', 'Hoàn tiền'],
+    'dat_coc'         => ['text-bg-dark', 'Đặt cọc'],
+    'hoan_coc'        => ['text-bg-info', 'Hoàn cọc'],
 ];
 
 $ptLabels = [
