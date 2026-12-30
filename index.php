@@ -123,7 +123,7 @@ foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
 }
 $heroBgStyle = $heroBgRel !== ''
     ? "url('" . e(url($heroBgRel)) . "') center center / cover no-repeat"
-    : "radial-gradient(circle at 75% 35%, rgba(226, 185, 111, 0.12), transparent 55%), #0B0F17";
+    : "radial-gradient(circle at 75% 35%, color-mix(in srgb, var(--purple) 22%, transparent), transparent 50%), radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 45%)";
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -133,71 +133,59 @@ $heroBgStyle = $heroBgRel !== ''
     <title><?= e($tenQuan) ?> - Hệ Thống Phòng Máy Cao Cấp</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
-        /* Luxury Cyber Lounge — synced with DESIGN.md */
+        /* Hallmark · checked · built: the project · redesign: restyle */
         :root {
-            --bg-main: #0B0F17;
-            --bg-card: #121824;
-            --bg-sub: #182132;
-            --bg-nav: rgba(11, 15, 23, 0.88);
-            --bg-hero-left: rgba(11, 15, 23, 0.94);
-            --bg-hero-mid: rgba(11, 15, 23, 0.68);
-            --bg-hero-right: rgba(11, 15, 23, 0.86);
-            --bg-glass: rgba(18, 24, 36, 0.82);
-            --bg-trust: rgba(11, 15, 23, 0.9);
-            --text-main: #F1F5F9;
-            --text-sub: #CBD5E1;
-            --text-muted: #94A3B8;
-            --ink-dark: #0B0F17;
-            --accent: #E2B96F;
-            --accent-hover: #F0CD8A;
-            --accent-soft: rgba(226, 185, 111, 0.12);
-            --accent-border: rgba(226, 185, 111, 0.36);
-            --green: #10B981;
-            --green-hover: #059669;
-            --green-soft: #6EE7B7;
-            --yellow: #F59E0B;
-            --yellow-soft: #FCD34D;
-            --red: #EF4444;
-            --red-soft: #FCA5A5;
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-strong: rgba(255, 255, 255, 0.16);
-            --shadow-elevated: 0 24px 60px rgba(0, 0, 0, 0.5);
+            --bg-main: #0a0f1e;
+            --bg-card: #0d1526;
+            --bg-sub: #1a2438;
+            --bg-nav: rgba(10, 15, 30, 0.9);
+            --bg-hero-left: rgba(8, 12, 26, 0.95);
+            --bg-hero-mid: rgba(8, 12, 26, 0.62);
+            --bg-hero-right: rgba(8, 12, 26, 0.88);
+            --bg-glass: rgba(15, 25, 45, 0.72);
+            --bg-trust: rgba(13, 21, 38, 0.88);
+            --text-main: #e6edf7;
+            --text-sub: #cdd9ec;
+            --text-muted: #9aa8bf;
+            --ink-dark: #04121a;
+            --ink-light: #f4f7fc;
+            --cyan: #00e5ff;
+            --purple: #a855f7;
+            --purple-btn: #7e22ce;
+            --green: #22c55e;
+            --green-hover: #16a34a;
+            --green-soft: #86efac;
+            --yellow: #f59e0b;
+            --red: #ef4444;
+            --red-soft: #fca5a5;
+            --price: #ffb84d;
+            --border-subtle: rgba(255, 255, 255, 0.12);
+            --border-strong: rgba(255, 255, 255, 0.22);
             --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-            --font-display: 'Barlow Condensed', 'Be Vietnam Pro', sans-serif;
+            --font-display: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
             --radius-card: 16px;
             --radius-pill: 999px;
-            --radius-btn: 10px;
+            --radius-btn: 8px;
         }
 
         html,
         body {
             overflow-x: clip;
-            background-color: var(--bg-main);
-            scrollbar-color: #243044 var(--bg-main);
         }
 
         body {
+            background-color: var(--bg-main);
             color: var(--text-main);
             font-family: var(--font-body);
             scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        ::selection {
-            background: rgba(226, 185, 111, 0.28);
-            color: var(--text-main);
         }
 
         h1, h2, h3 {
             text-wrap: balance;
-        }
-
-        .tabular-nums {
-            font-variant-numeric: tabular-nums;
         }
 
         .text-secondary,
@@ -205,110 +193,60 @@ $heroBgStyle = $heroBgRel !== ''
             color: var(--text-muted) !important;
         }
 
-        .text-accent {
-            color: var(--accent) !important;
-        }
-
-        .text-available {
-            color: var(--green-soft) !important;
+        .text-cyber-green {
+            color: var(--green);
         }
 
         /* Navbar */
         .cyber-nav {
             background: var(--bg-nav);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-subtle);
         }
         .brand-wordmark {
             font-family: var(--font-display);
-            letter-spacing: 0.03em;
-            white-space: nowrap;
-            color: var(--text-main);
-            min-width: 0;
-            max-width: calc(100vw - 92px);
-        }
-        .brand-wordmark > span:last-child {
-            overflow: hidden;
-            text-overflow: ellipsis;
+            letter-spacing: 0.02em;
             white-space: nowrap;
         }
         .brand-mark {
-            background: var(--accent-soft);
-            border: 1px solid var(--accent-border);
-            color: var(--accent);
+            background: var(--cyan);
+            color: var(--ink-dark);
         }
         .cyber-nav .nav-link {
             color: var(--text-sub);
-            font-weight: 500;
-            font-size: 0.93rem;
+            font-weight: 400;
             white-space: nowrap;
             transition: color 0.2s ease;
         }
         .cyber-nav .nav-link:hover {
-            color: var(--text-main);
+            color: var(--cyan);
         }
         .status-pill {
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid rgba(16, 185, 129, 0.32);
+            background: color-mix(in srgb, var(--green) 15%, transparent);
+            border: 1px solid color-mix(in srgb, var(--green) 42%, transparent);
             color: var(--green-soft);
             padding: 0.45rem 1rem;
             min-height: 44px;
             border-radius: var(--radius-pill);
             font-size: 0.85rem;
             font-weight: 600;
-            font-variant-numeric: tabular-nums;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-        .status-pill:hover {
-            background: rgba(16, 185, 129, 0.18);
-            border-color: rgba(16, 185, 129, 0.5);
-            color: var(--green-soft);
-        }
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--green);
-            flex-shrink: 0;
-        }
-        .lounge-dropdown-menu {
-            background: var(--bg-card);
-            border: 1px solid var(--border-strong);
-            box-shadow: var(--shadow-elevated);
-            border-radius: 12px;
-            padding: 6px;
-        }
-        .lounge-dropdown-menu .dropdown-item {
-            color: var(--text-sub);
-            border-radius: 8px;
-            padding: 8px 12px;
-            font-size: 0.9rem;
-        }
-        .lounge-dropdown-menu .dropdown-item:hover,
-        .lounge-dropdown-menu .dropdown-item:focus {
-            background: var(--bg-elevated, var(--bg-sub));
-            color: var(--text-main);
-        }
-        .lounge-dropdown-menu .dropdown-divider {
-            border-color: var(--border-subtle);
-            margin: 6px 0;
+            gap: 0.45rem;
         }
 
         /* 1. Hero Section */
         .hero-section {
             position: relative;
             overflow: clip;
-            min-height: clamp(560px, 76dvh, 720px);
+            min-height: clamp(600px, 80dvh, 780px);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             background:
-                linear-gradient(95deg, var(--bg-hero-left) 0%, var(--bg-hero-mid) 58%, var(--bg-hero-right) 100%),
+                linear-gradient(90deg, var(--bg-hero-left) 0%, var(--bg-hero-mid) 60%, var(--bg-hero-right) 100%),
                 <?= $heroBgStyle ?>;
             border-bottom: 1px solid var(--border-subtle);
         }
@@ -317,222 +255,181 @@ $heroBgStyle = $heroBgRel !== ''
             position: relative;
             z-index: 2;
         }
-        .hero-bg-atmosphere {
+        .hero-bg-3d {
             position: absolute;
             inset: 0;
+            overflow: clip;
             pointer-events: none;
             z-index: 1;
+        }
+        .hero-spotlight {
+            position: absolute;
+            inset: 0;
             background:
-                linear-gradient(180deg, rgba(11, 15, 23, 0.32) 0%, rgba(11, 15, 23, 0) 35%, rgba(11, 15, 23, 0.88) 100%),
-                radial-gradient(640px circle at 16% 40%, rgba(226, 185, 111, 0.07), transparent 68%);
+                radial-gradient(520px circle at 22% 38%, color-mix(in srgb, var(--cyan) 11%, transparent), transparent 70%),
+                radial-gradient(620px circle at 76% 42%, color-mix(in srgb, var(--purple) 13%, transparent), transparent 72%);
+        }
+        .hero-grid-floor {
+            position: absolute;
+            left: -30%;
+            right: -30%;
+            bottom: -18%;
+            height: 76%;
+            background-image:
+                linear-gradient(to right, color-mix(in srgb, var(--cyan) 22%, transparent) 1px, transparent 1px),
+                linear-gradient(to bottom, color-mix(in srgb, var(--purple) 18%, transparent) 1px, transparent 1px);
+            background-size: 64px 64px;
+            transform-origin: center top;
+            transform: perspective(560px) rotateX(68deg);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 40%, rgba(0, 0, 0, 0.92) 78%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 40%, rgba(0, 0, 0, 0.92) 78%, transparent 100%);
+            animation: heroGridDrift 22s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes heroGridDrift {
+            from { background-position: 0 0; }
+            to { background-position: 0 64px; }
         }
         .hero-headline {
             font-family: var(--font-display);
             font-weight: 700;
-            line-height: 0.98;
-            letter-spacing: 0.01em;
-            font-size: clamp(3rem, 6.2vw, 5.25rem);
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            font-size: clamp(2.6rem, 5.8vw, 5rem);
             color: var(--text-main);
             overflow-wrap: break-word;
             min-width: 0;
         }
         .hero-subtitle {
             color: var(--text-sub);
-            max-width: 500px;
-            line-height: 1.7;
-            font-size: 1.04rem;
+            max-width: 560px;
+            line-height: 1.65;
+            font-size: 1.06rem;
         }
-        .btn-accent {
-            background: var(--accent);
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-cyber-cyan {
+            background: var(--cyan);
             color: var(--ink-dark);
-            border: 1px solid var(--accent);
+            border: none;
             border-radius: var(--radius-btn);
-            font-weight: 600;
-            padding: 11px 24px;
+            font-weight: 700;
+            padding: 10px 22px;
             min-height: 44px;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
-        .btn-accent:hover {
-            background: var(--accent-hover);
-            border-color: var(--accent-hover);
+        .btn-cyber-cyan:hover {
             color: var(--ink-dark);
-            transform: translateY(-1px);
+            opacity: 0.92;
+            transform: translateY(-2px);
         }
-        .btn-accent:active {
-            transform: translateY(0) scale(0.985);
-        }
-        .btn-lounge-outline {
-            background: rgba(255, 255, 255, 0.03);
+        .btn-cyber-outline {
+            background: rgba(255, 255, 255, 0.06);
             border: 1px solid var(--border-strong);
             color: var(--text-main);
             border-radius: var(--radius-btn);
-            font-weight: 500;
-            padding: 11px 22px;
+            font-weight: 600;
+            padding: 10px 22px;
             min-height: 44px;
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
-        .btn-lounge-outline:hover {
-            border-color: var(--accent-border);
-            color: var(--accent);
-            background: var(--accent-soft);
+        .btn-cyber-outline:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: color-mix(in srgb, var(--cyan) 10%, transparent);
         }
-        /* Digital Realtime Status Board */
-        .hero-board-card {
-            background: rgba(11, 15, 23, 0.78);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            padding: 28px;
-            box-shadow: var(--shadow-elevated);
-        }
-        .board-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-        .board-title {
-            font-family: var(--font-display);
-            font-size: 0.95rem;
+        .btn-zalo-sm {
+            background-color: var(--purple-btn);
+            color: var(--ink-light);
+            border: none;
+            border-radius: var(--radius-btn);
             font-weight: 600;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: var(--text-sub);
-        }
-        .board-live-tag {
+            padding: 10px 20px;
+            min-height: 44px;
+            font-size: 0.95rem;
+            white-space: nowrap;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: var(--green-soft);
+            justify-content: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
-        .board-readout {
-            display: flex;
-            align-items: baseline;
-            gap: 10px;
-            padding: 22px 0;
-            border-bottom: 1px solid var(--border-subtle);
+        .btn-zalo-sm:hover {
+            color: var(--ink-light);
+            opacity: 0.92;
+            transform: translateY(-2px);
         }
-        .board-digits {
+        .hero-spec-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+        }
+        .hero-card-title {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 4.4vw, 3.85rem);
+            font-size: 1.35rem;
             font-weight: 700;
-            line-height: 1;
-            letter-spacing: -0.03em;
-            color: var(--text-main);
-            font-variant-numeric: tabular-nums;
-        }
-        .board-digits-sep {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-        }
-        .board-zone-list {
-            display: flex;
-            flex-direction: column;
-            margin: 8px 0 0;
-            padding: 0;
-            list-style: none;
-        }
-        .board-zone-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 13px 8px;
-            margin-inline: -8px;
-            border-radius: 8px;
-            border-bottom: 1px solid var(--border-subtle);
-            font-size: 0.93rem;
-            transition: background-color 0.2s ease;
-        }
-        .board-zone-row:hover {
-            background: rgba(255, 255, 255, 0.03);
-        }
-        .board-zone-row:last-child {
-            border-bottom: none;
-            padding-bottom: 4px;
-        }
-        .board-zone-name {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: var(--text-sub);
-            flex: 1;
-            min-width: 0;
-            transition: color 0.2s ease;
-        }
-        .board-zone-row:hover .board-zone-name {
             color: var(--text-main);
         }
-        .board-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--green);
-            flex-shrink: 0;
-        }
-        .board-dot.status-low { background: var(--yellow); }
-        .board-dot.status-empty { background: var(--red); }
-        .board-zone-count {
-            font-family: var(--font-display);
-            font-size: 1.02rem;
+        .status-ready-cyan {
+            color: var(--cyan);
+            font-size: 0.85rem;
             font-weight: 600;
-            color: var(--text-main);
-            font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
-        .board-zone-count .board-total-num {
-            color: var(--text-muted);
-            font-weight: 500;
+        .spec-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 0.95rem;
         }
-        .board-zone-price {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+        .spec-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--cyan) 14%, transparent);
+            color: var(--cyan);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .trust-bar {
             background: var(--bg-trust);
             backdrop-filter: blur(12px);
             border-top: 1px solid var(--border-subtle);
         }
-        .trust-item-icon {
-            color: var(--accent);
-        }
-        .trust-item-icon.is-available {
-            color: var(--green);
-        }
 
         /* Surface & Cards chung */
         .section-pad {
-            padding-block: clamp(4.25rem, 7vw, 5.75rem);
+            padding-block: clamp(3.5rem, 6vw, 4.5rem);
         }
         .section-pad-lg {
-            padding-block: clamp(4.75rem, 7.5vw, 6.25rem);
+            padding-block: clamp(4rem, 7vw, 5.25rem);
         }
         .section-title {
             font-family: var(--font-display);
             font-size: clamp(1.85rem, 3vw, 2.5rem);
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            line-height: 1.16;
+            font-weight: 700;
+            line-height: 1.15;
             text-wrap: balance;
             color: var(--text-main);
         }
@@ -545,304 +442,193 @@ $heroBgStyle = $heroBgRel !== ''
         #thuc-don {
             overflow-x: clip;
         }
-        .lounge-card {
+        .cyber-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-card);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
-            transition: border-color 0.24s ease, box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .lounge-card:hover {
-            border-color: var(--border-strong);
-            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        /* 2. Khu vực máy (Tabs + Showcase 2 cột) */
-        .zone-tabs {
-            display: inline-flex;
-            flex-wrap: nowrap;
-            gap: 6px;
-            padding: 5px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-pill);
-            overflow-x: auto;
-            max-width: 100%;
-            -webkit-overflow-scrolling: touch;
+        /* 3D Tilt & Layered Parallax (chỉ kích hoạt trên thiết bị có chuột) */
+        @media (hover: hover) and (pointer: fine) {
+            .tilt-3d {
+                position: relative;
+                transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+                transform-style: preserve-3d;
+                will-change: transform;
+                transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+            }
+            .tilt-3d.is-tilting {
+                transition: transform 0.08s linear, border-color 0.25s ease;
+            }
+            .tilt-3d::before,
+            .tilt-3d::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                border-radius: inherit;
+                pointer-events: none;
+                opacity: 0;
+                transition: opacity 0.28s ease;
+            }
+            .tilt-3d::after {
+                background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--cyan) 14%, transparent), color-mix(in srgb, var(--purple) 6%, transparent) 38%, transparent 66%);
+                z-index: 3;
+            }
+            .tilt-3d::before {
+                padding: 1px;
+                background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--cyan) 60%, transparent), color-mix(in srgb, var(--purple) 25%, transparent) 42%, transparent 68%);
+                -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+                -webkit-mask-composite: xor;
+                mask-composite: exclude;
+                z-index: 4;
+            }
+            .tilt-3d:hover::before,
+            .tilt-3d:hover::after {
+                opacity: 1;
+            }
+            .hero-spec-card.tilt-3d .tilt-layer-sm {
+                transform: translateZ(14px);
+            }
+            .hero-spec-card.tilt-3d .tilt-layer-md {
+                transform: translateZ(26px);
+            }
+            .zone-card.tilt-3d .zone-img-wrap,
+            .zone-card.tilt-3d h3,
+            .menu-card.tilt-3d .product-img-wrap,
+            .menu-card.tilt-3d h3 {
+                transform: translateZ(12px);
+            }
+            .zone-card.tilt-3d .zone-status-pill,
+            .zone-card.tilt-3d .zone-price,
+            .menu-card.tilt-3d .menu-price,
+            .menu-card.tilt-3d .stock-badge,
+            .menu-card.tilt-3d .stock-cat-badge {
+                transform: translateZ(24px);
+            }
         }
-        .zone-tab-btn {
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--text-sub);
-            border-radius: var(--radius-pill);
-            padding: 10px 20px;
-            min-height: 44px;
-            max-width: 240px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            white-space: nowrap;
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+
+        /* 2. Khu vực máy */
+        .zone-card:hover {
+            border-color: color-mix(in srgb, var(--cyan) 45%, transparent);
         }
-        .zone-tab-btn > span:first-child {
+        .zone-img-wrap {
+            aspect-ratio: 4 / 3;
             overflow: hidden;
-            text-overflow: ellipsis;
-            min-width: 0;
-        }
-        .zone-tab-btn:active {
-            transform: scale(0.98);
-        }
-        .zone-tab-btn:hover {
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.04);
-        }
-        .zone-tab-btn.active {
-            background: var(--bg-sub);
-            border-color: var(--accent-border);
-            color: var(--text-main);
-            font-weight: 600;
-        }
-        .zone-tab-count {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--green-soft);
-            font-variant-numeric: tabular-nums;
-        }
-        .zone-showcase {
-            display: grid;
-            grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.34);
-            transition: border-color 0.24s ease;
-        }
-        .zone-showcase.no-media {
-            grid-template-columns: 1fr;
-        }
-        .zone-showcase:hover {
-            border-color: var(--border-strong);
-        }
-        .zone-showcase-media {
-            position: relative;
-            min-height: 360px;
             background: var(--bg-main);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-top-left-radius: calc(var(--radius-card) - 1px);
+            border-top-right-radius: calc(var(--radius-card) - 1px);
         }
-        .zone-showcase-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .zone-showcase:hover .zone-showcase-media img {
-            transform: scale(1.025);
-        }
-        .img-fallback-box {
-            width: 100%;
-            height: 100%;
-            min-height: 200px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--bg-sub);
-            color: var(--text-muted);
-        }
-        .zone-showcase-body {
-            padding: clamp(28px, 4vw, 44px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 24px;
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-        .zone-spec-list {
-            display: flex;
-            flex-direction: column;
+        .zone-spec-divider {
             border-top: 1px solid var(--border-subtle);
+            padding-top: 0.75rem;
         }
-        .zone-spec-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 16px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--border-subtle);
-            font-size: 0.94rem;
-            font-variant-numeric: tabular-nums;
-            color: var(--text-main);
-            min-width: 0;
-        }
-        .zone-spec-item > span {
-            min-width: 0;
-            overflow-wrap: anywhere;
-        }
-        .game-tag {
-            background: var(--bg-sub);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-sub);
-            font-size: 0.76rem;
-            font-weight: 500;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-        .game-more-btn {
-            background: transparent;
-            border: 1px solid var(--accent-border);
-            color: var(--accent);
-            font-size: 0.76rem;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 6px;
-            transition: background-color 0.2s ease;
-        }
-        .game-more-btn:hover {
-            background: var(--accent-soft);
+        .zone-card .badge,
+        .pricing-card .badge {
+            font-size: 0.75rem;
         }
         .zone-status-pill {
             --c: var(--green-soft);
             --c-bg: var(--green);
-            background: color-mix(in srgb, var(--c-bg) 12%, transparent);
+            background: color-mix(in srgb, var(--c-bg) 16%, transparent);
             color: var(--c);
-            border: 1px solid color-mix(in srgb, var(--c-bg) 32%, transparent);
+            border: 1px solid color-mix(in srgb, var(--c-bg) 42%, transparent);
             border-radius: var(--radius-pill);
-            padding: 0.32rem 0.8rem;
+            padding: 0.3rem 0.75rem;
             font-size: 0.8rem;
-            font-weight: 600;
-            font-variant-numeric: tabular-nums;
+            font-weight: 700;
             white-space: nowrap;
         }
         .zone-status-pill.status-ok { --c: var(--green-soft); --c-bg: var(--green); }
-        .zone-status-pill.status-low { --c: var(--yellow-soft); --c-bg: var(--yellow); }
+        .zone-status-pill.status-low { --c: var(--price); --c-bg: var(--yellow); }
         .zone-status-pill.status-empty { --c: var(--red-soft); --c-bg: var(--red); }
         .zone-price {
-            font-family: var(--font-display);
-            font-size: 1.45rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            color: var(--accent);
+            color: var(--price);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
-        }
-        @media (max-width: 991.98px) {
-            .zone-showcase {
-                grid-template-columns: 1fr;
-            }
-            .zone-showcase-media {
-                min-height: 240px;
-                aspect-ratio: 16 / 10;
-            }
         }
 
         /* 3. Bảng giá */
         .pricing-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 28px;
+            gap: 24px;
             align-items: stretch;
         }
         .pricing-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-card);
-            padding: clamp(24px, 3vw, 36px);
             position: relative;
         }
         .pricing-card.hot {
-            border: 1px solid var(--accent-border);
-            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32);
+            border: 1px solid var(--cyan);
         }
         .hot-badge {
-            background: var(--accent-soft);
-            border: 1px solid var(--accent-border);
-            color: var(--accent);
-            font-size: 0.74rem;
-            font-weight: 600;
-            letter-spacing: 0.03em;
+            position: absolute;
+            top: -13px;
+            left: 24px;
+            background: var(--cyan);
+            color: var(--ink-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
             padding: 4px 12px;
             border-radius: var(--radius-pill);
             white-space: nowrap;
             display: inline-flex;
             align-items: center;
         }
-        .table-lounge {
+        .table-cyber {
             --bs-table-bg: transparent;
             --bs-table-color: var(--text-main);
             --bs-table-border-color: var(--border-subtle);
-            --bs-table-hover-bg: rgba(255, 255, 255, 0.025);
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.03);
             min-width: 560px;
         }
-        .table-lounge th {
-            font-size: 0.76rem;
+        .table-cyber th {
+            font-size: 0.82rem;
             font-weight: 600;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
             color: var(--text-muted);
-            padding: 12px 16px;
+            padding: 10px 14px;
             white-space: nowrap;
         }
-        .table-lounge td {
-            font-size: 0.94rem;
-            padding: 18px 16px;
+        .table-cyber td {
+            font-size: 0.92rem;
+            padding: 12px 14px;
             color: var(--text-sub);
         }
-        .table-lounge tbody tr:last-child td {
-            border-bottom: none;
-        }
-        .table-lounge td:nth-child(2),
-        .table-lounge td:nth-child(3),
-        .table-lounge td:nth-child(4) {
+        .table-cyber td:nth-child(2),
+        .table-cyber td:nth-child(3),
+        .table-cyber td:nth-child(4) {
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
         }
         .pricing-amount {
-            font-family: var(--font-display);
-            font-size: 1.04rem;
-            font-weight: 600;
-            color: var(--text-main);
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--price);
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
-        .pricing-card.hot .pricing-amount {
-            color: var(--accent);
-        }
-        .combo-tag {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-sub);
-            font-size: 0.73rem;
-            font-weight: 500;
-            padding: 2px 9px;
-            border-radius: var(--radius-pill);
-            display: inline-block;
-            margin-top: 5px;
-        }
         tr.night-row {
-            background: rgba(226, 185, 111, 0.05);
+            background: color-mix(in srgb, var(--price) 8%, transparent);
+        }
+        tr.night-row td:first-child {
+            border-left: 3px solid var(--price);
         }
 
-        /* 4. Ưu đãi nạp tiền */
+        /* 4. Ưu đãi nạp tiền (Card 2 cột cân đối) */
         .promo-banner {
             display: grid;
-            grid-template-columns: minmax(200px, 270px) minmax(0, 1fr);
+            grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
             gap: 28px;
             align-items: center;
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+            border: 1px solid color-mix(in srgb, var(--price) 35%, transparent);
             border-radius: var(--radius-card);
             padding: 32px;
-            transition: border-color 0.22s ease;
-        }
-        .promo-banner:hover {
-            border-color: var(--accent-border);
         }
         .promo-value-col {
             display: flex;
@@ -854,11 +640,10 @@ $heroBgStyle = $heroBgRel !== ''
         }
         .promo-value-num {
             font-family: var(--font-display);
-            font-size: clamp(2.25rem, 4vw, 3.15rem);
+            font-size: clamp(2.25rem, 4vw, 3.25rem);
             font-weight: 700;
             line-height: 1.05;
-            letter-spacing: -0.02em;
-            color: var(--accent);
+            color: var(--price);
             font-variant-numeric: tabular-nums;
         }
         .promo-detail-col {
@@ -903,168 +688,87 @@ $heroBgStyle = $heroBgRel !== ''
             }
         }
 
-        /* 5. Menu đồ ăn — Bistro / Lounge editorial list */
+        /* 5. Menu đồ ăn */
         .menu-filter-bar {
             display: flex;
             flex-wrap: nowrap;
-            gap: 6px;
+            gap: 8px;
             overflow-x: auto;
             max-width: 100%;
             padding-bottom: 2px;
             -webkit-overflow-scrolling: touch;
         }
-        .filter-menu-btn {
+        .menu-filter-bar .btn {
             white-space: nowrap;
             flex-shrink: 0;
             min-height: 44px;
             display: inline-flex;
             align-items: center;
-            padding-inline: 16px;
-            border-radius: var(--radius-pill);
-            font-size: 0.86rem;
-            font-weight: 500;
-            background: transparent;
+            padding-inline: 14px;
+        }
+        .menu-card {
+            background-color: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            color: var(--text-sub);
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+            border-radius: var(--radius-card);
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
-        .filter-menu-btn:hover {
-            border-color: var(--border-strong);
-            color: var(--text-main);
-            background: rgba(255, 255, 255, 0.04);
+        .menu-card:hover {
+            border-color: color-mix(in srgb, var(--cyan) 40%, transparent);
         }
-        .filter-menu-btn.active {
-            background: var(--accent);
-            border-color: var(--accent);
-            color: var(--ink-dark);
-            font-weight: 600;
-        }
-        .bistro-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            column-gap: clamp(28px, 4vw, 56px);
-            row-gap: 4px;
-        }
-        .bistro-item {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            padding: 16px 10px;
-            margin-inline: -10px;
-            border-radius: 12px;
-            border-bottom: 1px solid var(--border-subtle);
-            min-width: 0;
-            transition: background-color 0.2s ease, opacity 0.2s ease;
-        }
-        .bistro-item:hover {
-            background: rgba(255, 255, 255, 0.03);
-        }
-        .bistro-thumb {
-            width: 72px;
-            height: 72px;
-            border-radius: 12px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
+        .product-img-wrap {
+            height: 155px;
+            background: var(--bg-main);
             overflow: hidden;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border-top-left-radius: calc(var(--radius-card) - 1px);
+            border-top-right-radius: calc(var(--radius-card) - 1px);
         }
-        .bistro-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .bistro-item:hover .bistro-thumb img {
-            transform: scale(1.05);
-        }
-        .bistro-main {
-            flex: 1;
-            min-width: 0;
-        }
-        .bistro-row-top {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-        }
-        .bistro-name {
-            font-size: 1rem;
-            font-weight: 600;
-            line-height: 1.38;
-            color: var(--text-main);
-            margin: 0;
-            min-width: 0;
-            overflow-wrap: anywhere;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .bistro-leader {
-            flex: 1;
-            min-width: 12px;
-            border-bottom: 1px dotted rgba(255, 255, 255, 0.16);
-            margin-top: 0.72em;
-        }
-        .bistro-price {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--accent);
-            font-variant-numeric: tabular-nums;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .bistro-meta {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 5px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-        .bistro-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-weight: 500;
-        }
-        .bistro-status::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--green);
-        }
-        .bistro-status.is-in {
-            color: var(--green-soft);
-        }
-        .bistro-status.is-out {
-            color: var(--red-soft);
-        }
-        .bistro-status.is-out::before {
-            background: var(--red);
-        }
-        @media (max-width: 991.98px) {
-            .bistro-grid {
-                grid-template-columns: 1fr;
-            }
+        .item-body {
+            padding: 14px;
         }
         .menu-cat-tag {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.08);
             color: var(--text-sub);
             border-radius: var(--radius-pill);
             padding: 3px 10px;
-            font-size: 0.76rem;
-            font-weight: 500;
+            font-size: 0.78rem;
+            font-weight: 400;
             white-space: nowrap;
             display: inline-block;
         }
+        .stock-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            border-radius: var(--radius-pill);
+            padding: 3px 8px;
+        }
+        .stock-cat-badge {
+            font-size: 0.75rem;
+            font-weight: 400;
+            white-space: nowrap;
+            border-radius: var(--radius-pill);
+            padding: 3px 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-sub);
+        }
+        .stock-in {
+            background: color-mix(in srgb, var(--green) 16%, transparent);
+            color: var(--green-soft);
+            border: 1px solid color-mix(in srgb, var(--green) 42%, transparent);
+        }
+        .stock-out {
+            background: color-mix(in srgb, var(--red) 16%, transparent);
+            color: var(--red-soft);
+            border: 1px solid color-mix(in srgb, var(--red) 42%, transparent);
+        }
+        .menu-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--price);
+            font-variant-numeric: tabular-nums;
+        }
 
-        /* 6. Reviews — flat divider, no nested card box */
+        /* 6. Reviews */
         .review-cta-btn {
             min-height: 44px;
             white-space: nowrap;
@@ -1072,159 +776,74 @@ $heroBgStyle = $heroBgRel !== ''
             display: inline-flex;
             align-items: center;
         }
-        .review-avatar-lg {
-            width: 44px;
-            height: 44px;
-            border: none;
-            object-fit: cover;
-            flex-shrink: 0;
-        }
-        .review-avatar-fallback {
-            width: 44px;
-            height: 44px;
-            background: var(--accent-soft);
-            border: 1px solid var(--accent-border);
-            color: var(--accent);
-            font-size: 0.95rem;
-            flex-shrink: 0;
-        }
-        .review-stars {
-            color: var(--accent);
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-        }
-        .review-quote {
-            color: var(--text-sub);
-            font-size: 0.94rem;
-            line-height: 1.65;
-            overflow-wrap: anywhere;
-        }
-        .reply-row {
-            margin-top: 18px;
-            padding-top: 16px;
-            border-top: 1px solid var(--border-subtle);
-            overflow-wrap: anywhere;
+        .reply-box {
+            background: color-mix(in srgb, var(--cyan) 7%, transparent);
+            border-left: 2px solid var(--cyan);
+            border-radius: 0 10px 10px 0;
+            padding: 12px;
         }
         .reply-avatar {
-            width: 24px;
-            height: 24px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
             object-fit: cover;
-            border: 1px solid var(--border-strong);
+            border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
             flex-shrink: 0;
         }
 
-        /* 7. Footer */
-        footer#lien-he {
-            border-top: 1px solid var(--border-subtle);
-            background: var(--bg-main);
-        }
+        /* 7. Footer nút gọn 2 kiểu */
         .map-frame-wrap {
             background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
         }
         .btn-call-green {
             background-color: var(--green);
             color: var(--ink-dark);
-            border: 1px solid var(--green);
+            border: none;
             border-radius: var(--radius-btn);
-            font-weight: 600;
+            font-weight: 700;
             min-height: 44px;
             display: inline-flex;
             align-items: center;
             white-space: nowrap;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
         .btn-call-green:hover {
             background-color: var(--green-hover);
-            border-color: var(--green-hover);
             color: var(--ink-dark);
         }
         .btn-footer-ghost {
             background: transparent;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-strong);
             color: var(--text-sub);
             border-radius: var(--radius-btn);
-            font-weight: 500;
+            font-weight: 400;
             min-height: 44px;
             display: inline-flex;
             align-items: center;
             white-space: nowrap;
-            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
         }
         .btn-footer-ghost:hover {
-            border-color: var(--accent-border);
-            color: var(--accent);
-            background: var(--accent-soft);
-        }
-
-        /* Floating Contact Dock (dark-glass hairline) */
-        .floating-contact {
-            position: fixed;
-            right: max(16px, env(safe-area-inset-right));
-            bottom: max(16px, env(safe-area-inset-bottom));
-            z-index: 1030;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .floating-contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 44px;
-            padding: 10px 16px;
-            border-radius: var(--radius-pill);
-            background: rgba(11, 15, 23, 0.86);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: var(--text-main);
-            font-size: 0.86rem;
-            font-weight: 600;
-            text-decoration: none;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .floating-contact-btn:hover {
-            border-color: var(--accent-border);
-            background: rgba(18, 24, 36, 0.94);
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-        .floating-contact-btn.is-call i {
-            color: var(--green-soft);
-        }
-        .floating-contact-btn.is-zalo i {
-            color: var(--accent);
-        }
-        @media (max-width: 575.98px) {
-            .floating-contact {
-                flex-direction: row;
-                right: max(12px, env(safe-area-inset-right));
-                bottom: max(12px, env(safe-area-inset-bottom));
-                gap: 6px;
-            }
-            .floating-contact-btn {
-                width: 44px;
-                height: 44px;
-                padding: 0;
-                justify-content: center;
-            }
-            footer#lien-he {
-                padding-bottom: 5.5rem !important;
-            }
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: color-mix(in srgb, var(--cyan) 8%, transparent);
         }
 
         /* Responsive */
         @media (max-width: 575.98px) {
-            .table-lounge {
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-actions > a {
+                width: 100%;
+                text-align: center;
+            }
+            .table-cyber {
                 min-width: 0;
             }
-            .table-lounge thead {
+            .table-cyber thead {
                 display: none;
             }
-            .table-lounge tbody tr {
+            .table-cyber tbody tr {
                 display: grid;
                 grid-template-columns: 1fr auto;
                 grid-template-areas:
@@ -1234,23 +853,25 @@ $heroBgStyle = $heroBgRel !== ''
                 padding: 12px 0;
                 border-bottom: 1px solid var(--border-subtle);
             }
-            .table-lounge tbody tr:last-child {
+            .table-cyber tbody tr:last-child {
                 border-bottom: none;
             }
-            .table-lounge tbody tr.night-row {
-                padding: 12px 10px;
-                border-radius: 10px;
+            .table-cyber tbody tr.night-row {
+                padding-left: 10px;
+                border-left: 3px solid var(--price);
             }
-            .table-lounge td {
+            .table-cyber tbody tr.night-row td:first-child {
+                border-left: none;
+            }
+            .table-cyber td {
                 padding: 0;
                 border: none;
             }
-            .table-lounge td:nth-child(1) { grid-area: name; }
-            .table-lounge td:nth-child(2) { grid-area: meta; }
-            .table-lounge td:nth-child(3) { grid-area: time; text-align: right; font-size: 0.85rem; }
-            .table-lounge td:nth-child(4) { grid-area: price; text-align: right; }
+            .table-cyber td:nth-child(1) { grid-area: name; }
+            .table-cyber td:nth-child(2) { grid-area: meta; }
+            .table-cyber td:nth-child(3) { grid-area: time; text-align: right; font-size: 0.85rem; }
+            .table-cyber td:nth-child(4) { grid-area: price; text-align: right; }
         }
-
         /* Cursor, Focus-Visible, Resilient Text & Reduced Motion */
         a, button, [role="button"], .btn {
             cursor: pointer;
@@ -1261,11 +882,11 @@ $heroBgStyle = $heroBgRel !== ''
         input:focus-visible,
         select:focus-visible,
         textarea:focus-visible {
-            outline: 2px solid var(--accent);
+            outline: 2px solid var(--cyan);
             outline-offset: 2px;
         }
 
-        .lounge-card, .pricing-card, .menu-card, .promo-banner {
+        .cyber-card, .pricing-card, .menu-card, .promo-banner {
             min-width: 0;
             overflow-wrap: break-word;
         }
@@ -1276,6 +897,17 @@ $heroBgStyle = $heroBgRel !== ''
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
                 scroll-behavior: auto !important;
+            }
+            .hero-grid-floor {
+                animation: none !important;
+            }
+            .tilt-3d,
+            .tilt-3d * {
+                transform: none !important;
+            }
+            .tilt-3d::before,
+            .tilt-3d::after {
+                display: none !important;
             }
         }
     </style>
@@ -1307,31 +939,30 @@ $heroBgStyle = $heroBgRel !== ''
 
             <div class="d-flex align-items-center flex-wrap gap-2">
                 <a href="#khu-vuc" class="status-pill text-decoration-none">
-                    <span class="status-dot" aria-hidden="true"></span>
                     <span><strong id="heroMayTrong"><?= $tongMayTrong ?></strong> máy đang trống</span>
                 </a>
 
                 <div class="dropdown">
-                    <button class="btn btn-lounge-outline btn-sm px-3 py-2 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <button class="btn btn-cyber-outline btn-sm px-3 py-2 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="bi bi-person-circle me-1" aria-hidden="true"></i>Đăng nhập
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end lounge-dropdown-menu">
+                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border-secondary shadow">
                         <li>
                             <a class="dropdown-item" href="<?= e(url('hoi_vien/login.php')) ?>">
-                                <i class="bi bi-person-badge text-accent me-2"></i>Cổng Hội viên
+                                <i class="bi bi-person-badge text-info me-2"></i>Cổng Hội viên
                             </a>
                         </li>
                         <?php if ($choPhepDkOnline): ?>
                             <li>
                                 <a class="dropdown-item" href="<?= e(url('hoi_vien/register.php')) ?>">
-                                    <i class="bi bi-person-plus text-available me-2"></i>Đăng ký Hội viên mới
+                                    <i class="bi bi-person-plus text-success me-2"></i>Đăng ký Hội viên mới
                                 </a>
                             </li>
                         <?php endif; ?>
-                        <li><hr class="dropdown-divider"></li>
+                        <li><hr class="dropdown-divider border-secondary"></li>
                         <li>
                             <a class="dropdown-item" href="<?= e(url('login.php')) ?>">
-                                <i class="bi bi-shield-lock text-secondary me-2"></i>Quản lý / Thu ngân
+                                <i class="bi bi-shield-lock text-warning me-2"></i>Quản lý / Thu ngân
                             </a>
                         </li>
                     </ul>
@@ -1341,9 +972,12 @@ $heroBgStyle = $heroBgRel !== ''
     </div>
 </nav>
 
-<!-- Hero Full-screen -->
+<!-- Hero Full-screen (min-height 90vh) -->
 <header class="hero-section">
-    <div class="hero-bg-atmosphere" aria-hidden="true"></div>
+    <div class="hero-bg-3d" aria-hidden="true">
+        <div class="hero-spotlight"></div>
+        <div class="hero-grid-floor"></div>
+    </div>
     <div class="container flex-grow-1 d-flex align-items-center py-5">
         <div class="row align-items-center g-5 w-100 mx-0">
             <!-- Cột trái -->
@@ -1357,58 +991,72 @@ $heroBgStyle = $heroBgRel !== ''
                 </p>
 
                 <div class="d-flex flex-column flex-sm-row flex-wrap gap-3">
-                    <a href="#khu-vuc" class="btn btn-accent">
+                    <a href="#khu-vuc" class="btn btn-cyber-cyan">
                         <i class="bi bi-pc-display me-2" aria-hidden="true"></i>Xem máy trống
                     </a>
-                    <a href="#bang-gia" class="btn btn-lounge-outline">
+                    <a href="#bang-gia" class="btn btn-cyber-outline">
                         <i class="bi bi-tags me-2" aria-hidden="true"></i>Bảng giá
                     </a>
                     <a href="<?= e($linkZalo !== '' ? $linkZalo : '#lien-he') ?>"
                        <?= $linkZalo !== '' ? 'target="_blank" rel="noopener"' : '' ?>
-                       class="btn btn-lounge-outline">
-                        <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Nhắn Zalo
+                       class="btn btn-zalo-sm">
+                        <i class="bi bi-chat-dots-fill me-1" aria-hidden="true"></i>Nhắn Zalo
                     </a>
                 </div>
             </div>
 
-            <!-- Cột phải: Bảng trạng thái máy trống realtime gọn kiểu đồng hồ điện tử -->
-            <div class="col-lg-5 px-0">
-                <div class="hero-board-card">
-                    <div class="board-header">
-                        <span class="board-title">Bảng trạng thái máy</span>
-                        <span class="board-live-tag"><span class="status-dot" aria-hidden="true"></span>Trực tiếp</span>
-                    </div>
+            <!-- Cột phải: Thông tin khu vực cao nhất lấy trực tiếp từ DB -->
+            <div class="col-lg-5 d-none d-lg-block px-0">
+                <div class="hero-spec-card tilt-3d p-4 p-xl-5">
+                    <?php if ($heroZone !== null): ?>
+                        <?php
+                        $hzTrong = (int) $heroZone['may_trong'];
+                        $hzTong = (int) $heroZone['tong_may_hd'];
+                        $specIcons = ['bi-cpu-fill', 'bi-gpu-card', 'bi-memory', 'bi-display', 'bi-headset'];
+                        ?>
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-3 tilt-layer-md">
+                            <h2 class="hero-card-title mb-0"><?= e($heroZone['ten_khu_vuc']) ?></h2>
+                            <span class="status-ready-cyan" id="heroZoneStatus" data-hero-zone-id="<?= (int) $heroZone['id'] ?>">
+                                <?= $hzTrong > 0 ? ('Trống ' . $hzTrong . '/' . $hzTong . ' máy') : 'Hết máy trống' ?>
+                            </span>
+                        </div>
 
-                    <div class="board-readout">
-                        <span class="board-digits" id="heroBoardFree"><?= $tongMayTrong ?></span>
-                        <span class="board-digits-sep">/ <span id="heroBoardTotal"><?= $tongMayHoatDong ?></span> máy trống</span>
-                    </div>
+                        <?php if ($heroSpecs !== [] || $heroGames !== ''): ?>
+                            <div class="mb-4 tilt-layer-sm">
+                                <?php foreach ($heroSpecs as $idx => $specText): ?>
+                                    <div class="spec-row">
+                                        <span class="spec-icon"><i class="bi <?= e($specIcons[$idx] ?? 'bi-check2-circle') ?>" aria-hidden="true"></i></span>
+                                        <div class="fw-semibold text-white"><?= e($specText) ?></div>
+                                    </div>
+                                <?php endforeach; ?>
+                                <?php if ($heroGames !== ''): ?>
+                                    <div class="spec-row">
+                                        <span class="spec-icon"><i class="bi bi-controller" aria-hidden="true"></i></span>
+                                        <div class="fw-semibold text-white"><?= e($heroGames) ?></div>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        <?php elseif (!empty($heroZone['mo_ta'])): ?>
+                            <p class="text-secondary mb-4 tilt-layer-sm"><?= e($heroZone['mo_ta']) ?></p>
+                        <?php endif; ?>
 
-                    <?php if ($khuVucList !== []): ?>
-                        <ul class="board-zone-list">
-                            <?php foreach ($khuVucList as $kvBoard): ?>
-                                <?php
-                                $bId = (int) $kvBoard['id'];
-                                $bTrong = (int) $kvBoard['may_trong'];
-                                $bTong = (int) $kvBoard['tong_may_hd'];
-                                $bStatusCls = $bTrong > 0 ? ($bTrong <= 2 ? 'status-low' : 'status-ok') : 'status-empty';
-                                ?>
-                                <li class="board-zone-row" data-board-kv="<?= $bId ?>">
-                                    <div class="board-zone-name">
-                                        <span class="board-dot <?= e($bStatusCls) ?>" aria-hidden="true"></span>
-                                        <span class="text-truncate fw-medium"><?= e($kvBoard['ten_khu_vuc']) ?></span>
-                                    </div>
-                                    <div class="d-flex align-items-baseline gap-3 flex-shrink-0">
-                                        <?php if ($kvBoard['gia_tu'] !== null): ?>
-                                            <span class="board-zone-price d-none d-sm-inline"><?= e(formatVND($kvBoard['gia_tu'])) ?>/h</span>
-                                        <?php endif; ?>
-                                        <span class="board-zone-count"<?= ($heroZone !== null && (int) $heroZone['id'] === $bId) ? ' id="heroZoneStatus" data-hero-zone-id="' . $bId . '"' : '' ?>>
-                                            <span class="board-free-num"><?= $bTrong ?></span><span class="board-total-num">/<?= $bTong ?></span>
-                                        </span>
-                                    </div>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
+                        <div class="d-flex justify-content-between align-items-center gap-3 pt-3 border-top border-white border-opacity-10 tilt-layer-md">
+                            <?php if ($heroZone['gia_tu'] !== null): ?>
+                                <div>
+                                    <div class="small text-secondary">Giá trải nghiệm</div>
+                                    <div class="fs-4 fw-bold" style="color: var(--cyan); font-variant-numeric: tabular-nums;">Chỉ từ <?= e(formatVND($heroZone['gia_tu'])) ?>/giờ</div>
+                                </div>
+                            <?php endif; ?>
+                            <a href="<?= e($linkZalo !== '' ? $linkZalo : '#lien-he') ?>"
+                               <?= $linkZalo !== '' ? 'target="_blank" rel="noopener"' : '' ?>
+                               class="btn btn-cyber-cyan px-4">
+                                Đặt ngay
+                            </a>
+                        </div>
+                    <?php else: ?>
+                        <h2 class="hero-card-title mb-2">Trạng thái phòng máy</h2>
+                        <p class="text-secondary mb-3">Đang có <strong class="text-white"><?= $tongMayTrong ?></strong> / <?= $tongMayHoatDong ?> máy trống.</p>
+                        <a href="#khu-vuc" class="btn btn-cyber-cyan px-4">Xem khu vực</a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -1421,26 +1069,26 @@ $heroBgStyle = $heroBgRel !== ''
             <div class="row g-3 text-center text-md-start">
                 <div class="col-6 col-md-3">
                     <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
-                        <i class="bi bi-pc-display fs-5 trust-item-icon" aria-hidden="true"></i>
-                        <span class="fw-medium small tabular-nums"><span id="heroTongMay"><?= $tongMayHoatDong ?></span> máy hoạt động</span>
+                        <i class="bi bi-pc-display fs-4" style="color: var(--cyan);" aria-hidden="true"></i>
+                        <span class="fw-semibold small"><span id="heroTongMay"><?= $tongMayHoatDong ?></span> máy hoạt động</span>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
-                        <i class="bi bi-grid fs-5 trust-item-icon" aria-hidden="true"></i>
-                        <span class="fw-medium small tabular-nums"><?= $soKhuVuc ?> khu vực phòng máy</span>
+                        <i class="bi bi-grid-fill fs-4" style="color: var(--purple);" aria-hidden="true"></i>
+                        <span class="fw-semibold small"><?= $soKhuVuc ?> khu vực phòng máy</span>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
-                        <i class="bi bi-clock fs-5 trust-item-icon" aria-hidden="true"></i>
-                        <span class="fw-medium small"><?= e($gioMoCua) ?></span>
+                        <i class="bi bi-clock-fill fs-4" style="color: var(--cyan);" aria-hidden="true"></i>
+                        <span class="fw-semibold small"><?= e($gioMoCua) ?></span>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
                     <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
-                        <i class="bi bi-tags fs-5 trust-item-icon is-available" aria-hidden="true"></i>
-                        <span class="fw-medium small tabular-nums"><?= $minGiaAll !== null ? ('Giá từ ' . e(formatVND($minGiaAll)) . '/giờ') : 'Bảng giá niêm yết' ?></span>
+                        <i class="bi bi-tags-fill fs-4" style="color: var(--green);" aria-hidden="true"></i>
+                        <span class="fw-semibold small"><?= $minGiaAll !== null ? ('Giá từ ' . e(formatVND($minGiaAll)) . '/giờ') : 'Bảng giá niêm yết' ?></span>
                     </div>
                 </div>
             </div>
@@ -1448,135 +1096,92 @@ $heroBgStyle = $heroBgRel !== ''
     </div>
 </header>
 
-<!-- Section 1: Khu vực, Cấu hình PC & Game (chia theo Tab) -->
+<!-- Section 1: Khu vực, Cấu hình PC & Game -->
 <section id="khu-vuc" class="section-pad">
     <div class="container">
-        <?php
-        $findZoneImage = static function (int $kvId): string {
-            $imgFolder = is_dir(ROOT_PATH . '/img') ? 'img' : 'assets/img';
-            $candidates = ['kv-' . $kvId, 'kv-default'];
-            foreach ($candidates as $base) {
-                foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
-                    $rel = $imgFolder . '/' . $base . '.' . $ext;
-                    if (is_file(ROOT_PATH . '/' . $rel)) {
-                        return $rel;
-                    }
-                }
-            }
-            return '';
-        };
-        ?>
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4 mb-5">
-            <div>
-                <h2 class="section-title mb-2">Khu vực &amp; Cấu hình PC</h2>
-                <p class="text-secondary mb-0">Chọn từng khu vực để xem không gian phòng máy, phần cứng và game cài sẵn</p>
-            </div>
-
-            <?php if ($khuVucList !== []): ?>
-                <div class="zone-tabs" role="tablist" aria-label="Chọn khu vực phòng máy">
-                    <?php foreach ($khuVucList as $idx => $kvTab): ?>
-                        <?php $tabId = (int) $kvTab['id']; ?>
-                        <button type="button"
-                                class="zone-tab-btn <?= $idx === 0 ? 'active' : '' ?>"
-                                id="zone-tab-<?= $tabId ?>"
-                                data-zone-tab="<?= $tabId ?>"
-                                role="tab"
-                                aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"
-                                aria-controls="zone-panel-<?= $tabId ?>">
-                            <span><?= e($kvTab['ten_khu_vuc']) ?></span>
-                            <span class="zone-tab-count" data-tab-count-kv="<?= $tabId ?>"><?= (int) $kvTab['may_trong'] ?></span>
-                        </button>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
+        <div class="text-center mb-5">
+            <h2 class="section-title mb-2">Khu vực, Cấu hình PC &amp; Game cài sẵn</h2>
+            <p class="text-secondary mb-0">Thông số phần cứng từng khu vực giúp bạn chọn đúng dàn máy phù hợp tựa game yêu thích</p>
         </div>
 
-        <?php foreach ($khuVucList as $idx => $kv): ?>
+        <div class="row g-4">
             <?php
-            $kvId = (int) $kv['id'];
-            $trong = (int) $kv['may_trong'];
-            $tong = (int) $kv['tong_may_hd'];
-            $statusClass = $trong > 0 ? ($trong <= 2 ? 'status-low' : 'status-ok') : 'status-empty';
-            $kvImg = $findZoneImage($kvId);
-            $kvSpecs = !empty($kv['cau_hinh_pc'])
-                ? array_values(array_filter(array_map('trim', explode('|', (string) $kv['cau_hinh_pc']))))
-                : [];
-            ?>
-            <div class="zone-panel <?= $idx === 0 ? '' : 'd-none' ?>"
-                 id="zone-panel-<?= $kvId ?>"
-                 data-card-kv="<?= $kvId ?>"
-                 role="tabpanel"
-                 aria-labelledby="zone-tab-<?= $kvId ?>">
-                <div class="zone-showcase<?= $kvImg === '' ? ' no-media' : '' ?>">
-                    <?php if ($kvImg !== ''): ?>
-                        <div class="zone-showcase-media">
-                            <img src="<?= e(url($kvImg)) ?>" alt="<?= e($kv['ten_khu_vuc']) ?>" loading="lazy" decoding="async" data-fallback-icon="bi-pc-display">
-                        </div>
-                    <?php endif; ?>
-
-                    <div class="zone-showcase-body">
-                        <div>
-                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-                                <h3 class="h3 fw-semibold mb-0" style="font-family: var(--font-display); color: var(--text-main);">
-                                    <?= e($kv['ten_khu_vuc']) ?>
-                                </h3>
-                                <span class="zone-status-pill kv-card-badge <?= e($statusClass) ?>">
-                                    <?= $trong > 0 ? ('Trống ' . $trong . ' máy') : 'Hết máy trống' ?>
-                                </span>
-                            </div>
-
-                            <p class="text-secondary mb-4" style="line-height: 1.65;">
-                                <?= e($kv['mo_ta'] ?: 'Không gian thoải mái, mạng cáp quang tốc độ cao.') ?>
-                            </p>
-
-                            <?php if ($kvSpecs !== []): ?>
-                                <div class="zone-spec-list mb-4">
-                                    <?php foreach ($kvSpecs as $specPart): ?>
-                                        <div class="zone-spec-item">
-                                            <span><?= e($specPart) ?></span>
-                                            <i class="bi bi-check2 text-accent" aria-hidden="true"></i>
-                                        </div>
-                                    <?php endforeach; ?>
+                $findZoneImage = static function (int $kvId): string {
+                    $imgFolder = is_dir(ROOT_PATH . '/img') ? 'img' : 'assets/img';
+                    $candidates = ['kv-' . $kvId, 'kv-default'];
+                    foreach ($candidates as $base) {
+                        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+                            $rel = $imgFolder . '/' . $base . '.' . $ext;
+                            if (is_file(ROOT_PATH . '/' . $rel)) {
+                                return $rel;
+                            }
+                        }
+                    }
+                    return '';
+                };
+                ?>
+                <?php foreach ($khuVucList as $kv): ?>
+                    <?php
+                    $kvId = (int) $kv['id'];
+                    $trong = (int) $kv['may_trong'];
+                    $tong = (int) $kv['tong_may_hd'];
+                    $statusClass = $trong > 0 ? ($trong <= 2 ? 'status-low' : 'status-ok') : 'status-empty';
+                    $kvImg = $findZoneImage($kvId);
+                    ?>
+                      <div class="col-12 col-md-6 col-lg-4" data-card-kv="<?= $kvId ?>">
+                        <div class="cyber-card zone-card tilt-3d h-100 d-flex flex-column">
+                            <?php if ($kvImg !== ''): ?>
+                                <div class="zone-img-wrap">
+                                    <img src="<?= e(url($kvImg)) ?>"
+                                         alt="<?= e($kv['ten_khu_vuc']) ?>"
+                                         class="w-100 h-100 object-fit-cover">
                                 </div>
                             <?php endif; ?>
 
-                            <?php if (!empty($kv['game_noi_bat'])): ?>
-                                <?php
-                                $allGames = array_values(array_filter(array_map('trim', explode(',', (string) $kv['game_noi_bat']))));
-                                $maxVisibleGames = 4;
-                                $hiddenGameCount = max(0, count($allGames) - $maxVisibleGames);
-                                ?>
-                                <div>
-                                    <div class="small text-secondary fw-medium mb-2">Game sẵn sàng</div>
-                                    <div class="d-flex flex-wrap gap-2 game-tag-list">
-                                        <?php foreach ($allGames as $gIdx => $g): ?>
-                                            <span class="game-tag<?= $gIdx >= $maxVisibleGames ? ' game-tag-extra d-none' : '' ?>"><?= e($g) ?></span>
-                                        <?php endforeach; ?>
-                                        <?php if ($hiddenGameCount > 0): ?>
-                                            <button type="button" class="game-more-btn" data-expand-games>+<?= $hiddenGameCount ?> xem thêm</button>
-                                        <?php endif; ?>
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                                    <h3 class="h5 fw-bold text-white mb-0"><?= e($kv['ten_khu_vuc']) ?></h3>
+                                    <span class="zone-status-pill kv-card-badge <?= e($statusClass) ?>">
+                                        <?= $trong > 0 ? ('Trống ' . $trong . ' máy') : 'Hết máy trống' ?>
+                                    </span>
+                                </div>
+
+                                <p class="text-secondary small mb-3">
+                                    <?= e($kv['mo_ta'] ?: 'Không gian thoải mái, mạng cáp quang tốc độ cao.') ?>
+                                </p>
+
+                                <?php if (!empty($kv['cau_hinh_pc'])): ?>
+                                    <div class="zone-spec-divider small mb-3">
+                                        <div class="text-info fw-semibold mb-1"><i class="bi bi-cpu me-1" aria-hidden="true"></i>Cấu hình máy</div>
+                                        <div class="text-light"><?= e($kv['cau_hinh_pc']) ?></div>
                                     </div>
-                                </div>
-                            <?php endif; ?>
-                        </div>
-
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-4" style="border-top: 1px solid var(--border-subtle);">
-                            <div class="d-flex flex-column">
-                                <span class="small text-secondary tabular-nums">Tổng quy mô: <strong class="kv-card-total" style="color: var(--text-main);"><?= $tong ?></strong> máy</span>
-                                <?php if ($kv['gia_tu'] !== null): ?>
-                                    <span class="zone-price mt-1">Chỉ từ <?= e(formatVND($kv['gia_tu'])) ?>/h</span>
                                 <?php endif; ?>
+
+                                <?php if (!empty($kv['game_noi_bat'])): ?>
+                                    <div class="small mb-3 flex-grow-1">
+                                        <div class="text-cyber-green fw-semibold mb-1"><i class="bi bi-controller me-1" aria-hidden="true"></i>Game sẵn sàng</div>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            <?php foreach (explode(',', (string) $kv['game_noi_bat']) as $g): ?>
+                                                <?php $g = trim($g); if ($g === '') continue; ?>
+                                                <span class="badge bg-dark border border-secondary text-light"><?= e($g) ?></span>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="flex-grow-1"></div>
+                                <?php endif; ?>
+
+                                 <div class="pt-3 border-top border-white border-opacity-10 d-flex justify-content-between align-items-center">
+                                    <span class="small text-secondary">Tổng máy: <strong class="text-white kv-card-total"><?= $tong ?></strong></span>
+                                    <?php if ($kv['gia_tu'] !== null): ?>
+                                        <span class="zone-price">Chỉ từ <?= e(formatVND($kv['gia_tu'])) ?>/h</span>
+                                    <?php endif; ?>
+                                </div>
                             </div>
-                            <a href="<?= e($linkZalo !== '' ? $linkZalo : '#lien-he') ?>"
-                               <?= $linkZalo !== '' ? 'target="_blank" rel="noopener"' : '' ?>
-                               class="btn btn-accent px-4">
-                                Giữ chỗ khu này
-                            </a>
                         </div>
                     </div>
-                </div>
-            </div>
-        <?php endforeach; ?>
+                <?php endforeach; ?>
+        </div>
     </div>
 </section>
 
@@ -1595,29 +1200,18 @@ $heroBgStyle = $heroBgRel !== ''
        <?php if ($bangGiaByKhuVuc === []): ?>
             <div class="text-center text-secondary">Đang cập nhật bảng giá.</div>
         <?php else: ?>
-            <?php $highlightedOne = false; ?>
             <div class="pricing-grid">
                 <?php foreach ($bangGiaByKhuVuc as $kvBlock): ?>
-                    <?php
-                    $isHotZone = !$highlightedOne && (
-                        mb_stripos($kvBlock['ten_khu_vuc'], 'máy lạnh') !== false
-                        || mb_stripos($kvBlock['ten_khu_vuc'], 'vip') !== false
-                    );
-                    if ($isHotZone) {
-                        $highlightedOne = true;
-                    }
-                    ?>
-                    <div class="pricing-card h-100 <?= $isHotZone ? 'hot' : '' ?>">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-                            <h3 class="h5 fw-semibold mb-0" style="font-family: var(--font-display); color: <?= $isHotZone ? 'var(--accent)' : 'var(--text-main)' ?>;">
-                                <?= e($kvBlock['ten_khu_vuc']) ?>
-                            </h3>
-                            <?php if ($isHotZone): ?>
-                                <span class="hot-badge">Gói chủ lực</span>
-                            <?php endif; ?>
-                        </div>
+                    <?php $isHotZone = mb_stripos($kvBlock['ten_khu_vuc'], 'máy lạnh') !== false; ?>
+                    <div class="pricing-card p-3 p-md-4 h-100 <?= $isHotZone ? 'hot' : '' ?>">
+                        <?php if ($isHotZone): ?>
+                            <span class="hot-badge"><i class="bi bi-star-fill me-1" aria-hidden="true"></i>Phổ biến nhất</span>
+                        <?php endif; ?>
+                        <h3 class="h5 fw-bold mb-3" style="color: var(--cyan);">
+                            <i class="bi bi-pc-display-horizontal me-2"></i><?= e($kvBlock['ten_khu_vuc']) ?>
+                        </h3>
                         <div class="table-responsive">
-                            <table class="table table-lounge table-hover align-middle mb-0">
+                            <table class="table table-cyber table-hover align-middle mb-0">
                                 <thead>
                                     <tr>
                                         <th>Quy tắc / Gói</th>
@@ -1639,15 +1233,15 @@ $heroBgStyle = $heroBgRel !== ''
                                         ?>
                                         <tr class="<?= $isOvernight ? 'night-row' : '' ?>">
                                             <td>
-                                                <div class="fw-medium" style="color: var(--text-main);"><?= e($bg['ten_bang_gia']) ?></div>
+                                                <div class="fw-semibold text-white"><?= e($bg['ten_bang_gia']) ?></div>
                                                 <?php if ($bg['loai_gia'] === 'goi_combo'): ?>
-                                                    <span class="combo-tag tabular-nums">
+                                                    <span class="badge rounded-pill" style="background: rgba(255, 184, 77, 0.16); color: var(--price);">
                                                         Combo <?= (int) $bg['thoi_luong_goi_phut'] ?> phút
                                                     </span>
                                                 <?php endif; ?>
                                             </td>
                                             <td><?= $doiTuongBadge ?></td>
-                                            <td class="tabular-nums">
+                                            <td class="font-monospace">
                                                 <?= e(substr((string) $bg['khung_gio_tu'], 0, 5)) ?> - <?= e(substr((string) $bg['khung_gio_den'], 0, 5)) ?>
                                             </td>
                                             <td class="text-end pricing-amount">
@@ -1674,7 +1268,7 @@ $heroBgStyle = $heroBgRel !== ''
         </div>
 
         <?php if ($khuyenMaiList === []): ?>
-            <div class="lounge-card p-4 text-center text-secondary">
+            <div class="cyber-card p-4 text-center text-secondary">
                 Hiện chưa có chương trình khuyến mãi nào đang diễn ra.
             </div>
         <?php else: ?>
@@ -1694,7 +1288,7 @@ $heroBgStyle = $heroBgRel !== ''
                         </div>
                         <div class="promo-detail-col">
                             <div>
-                                <div class="fw-semibold fs-4 mb-1" style="color: var(--text-main);"><?= e($km['ten_khuyen_mai']) ?></div>
+                                <div class="fw-bold text-white fs-4 mb-1"><?= e($km['ten_khuyen_mai']) ?></div>
                                 <div class="promo-meta-grid">
                                     <div class="promo-meta-item">
                                         <span class="promo-meta-label">Nạp tối thiểu</span>
@@ -1712,7 +1306,7 @@ $heroBgStyle = $heroBgRel !== ''
                                     </div>
                                 </div>
                             </div>
-                            <a href="<?= e(url('hoi_vien/nap_tien_qr.php')) ?>" class="btn btn-accent px-4 flex-shrink-0">
+                            <a href="<?= e(url('hoi_vien/nap_tien_qr.php')) ?>" class="btn btn-cyber-cyan px-4 flex-shrink-0">
                                 Nạp ngay
                             </a>
                         </div>
@@ -1731,45 +1325,45 @@ $heroBgStyle = $heroBgRel !== ''
                 <h2 class="section-title mb-2">Thực đơn Đồ ăn &amp; Thức uống</h2>
                 <p class="text-secondary mb-0">Đặt món trực tiếp trên máy trạm và theo dõi trạng thái giao món theo thời gian thực</p>
             </div>
-            <?php if (count($danhMucMap) > 1): ?>
-                <div class="menu-filter-bar" role="group" aria-label="Lọc danh mục">
-                    <button type="button" class="filter-menu-btn active" data-cat="all">Tất cả</button>
-                    <?php foreach ($danhMucMap as $catKey => $catLabel): ?>
-                        <button type="button" class="filter-menu-btn" data-cat="<?= e($catKey) ?>"><?= e($catLabel) ?></button>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
+            <div class="menu-filter-bar" role="group" aria-label="Lọc danh mục">
+                <button type="button" class="btn btn-primary btn-sm filter-menu-btn active" data-cat="all">Tất cả</button>
+                <?php foreach ($danhMucMap as $catKey => $catLabel): ?>
+                    <button type="button" class="btn btn-outline-light btn-sm filter-menu-btn" data-cat="<?= e($catKey) ?>"><?= e($catLabel) ?></button>
+                <?php endforeach; ?>
+            </div>
         </div>
 
-        <div class="bistro-grid" id="menuGrid">
+        <div class="row g-3 g-md-4" id="menuGrid">
             <?php if ($sanPhamList === []): ?>
-                <div class="text-center text-secondary py-4" style="grid-column: 1 / -1;">Thực đơn đang được cập nhật.</div>
+                <div class="col-12 text-center text-secondary py-4">Thực đơn đang được cập nhật.</div>
             <?php else: ?>
                 <?php foreach ($sanPhamList as $sp): ?>
                     <?php $conHang = (int) $sp['con_hang'] === 1; ?>
-                    <article class="bistro-item menu-item" data-cat="<?= e($sp['danh_muc']) ?>">
-                        <div class="bistro-thumb">
-                            <?php if (!empty($sp['hinh_anh'])): ?>
-                                <img src="<?= e(url((string) $sp['hinh_anh'])) ?>" alt="<?= e($sp['ten_san_pham']) ?>" loading="lazy" decoding="async" data-fallback-icon="bi-cup-hot">
-                            <?php else: ?>
-                                <i class="bi bi-cup-hot text-secondary fs-4" aria-hidden="true"></i>
-                            <?php endif; ?>
-                        </div>
-                        <div class="bistro-main">
-                            <div class="bistro-row-top">
-                                <h3 class="bistro-name"><?= e($sp['ten_san_pham']) ?></h3>
-                                <span class="bistro-leader d-none d-sm-block" aria-hidden="true"></span>
-                                <span class="bistro-price"><?= e(formatVND($sp['gia_ban'])) ?></span>
+                    <div class="col-6 col-md-4 col-lg-3 menu-item" data-cat="<?= e($sp['danh_muc']) ?>">
+                        <div class="cyber-card menu-card tilt-3d h-100 d-flex flex-column">
+                            <div class="product-img-wrap d-flex align-items-center justify-content-center">
+                                <?php if (!empty($sp['hinh_anh'])): ?>
+                                    <img src="<?= e(url((string) $sp['hinh_anh'])) ?>"
+                                         alt="<?= e($sp['ten_san_pham']) ?>"
+                                         class="w-100 h-100 object-fit-cover">
+                                <?php else: ?>
+                                    <i class="bi bi-cup-hot text-secondary fs-1"></i>
+                                <?php endif; ?>
                             </div>
-                            <div class="bistro-meta">
-                                <span><?= e($danhMucMap[$sp['danh_muc']] ?? $sp['danh_muc']) ?></span>
-                                <span aria-hidden="true">&middot;</span>
-                                <span class="bistro-status <?= $conHang ? 'is-in' : 'is-out' ?>">
-                                    <?= $conHang ? 'Sẵn sàng' : 'Tạm hết' ?>
-                                </span>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center gap-1 mb-1">
+                                    <span class="stock-cat-badge">
+                                        <?= e($danhMucMap[$sp['danh_muc']] ?? $sp['danh_muc']) ?>
+                                    </span>
+                                    <span class="stock-badge <?= $conHang ? 'stock-in' : 'stock-out' ?>">
+                                        <?= $conHang ? 'Còn hàng' : 'Tạm hết' ?>
+                                    </span>
+                                </div>
+                                <h3 class="h6 fw-semibold text-white mb-2 flex-grow-1"><?= e($sp['ten_san_pham']) ?></h3>
+                                <div class="menu-price"><?= e(formatVND($sp['gia_ban'])) ?></div>
                             </div>
                         </div>
-                    </article>
+                    </div>
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
@@ -1809,13 +1403,13 @@ $reviews = $pdo->query(
                 <h2 class="section-title mb-2">Game thủ nói gì về <?= e($tenQuan) ?>?</h2>
                 <p class="text-secondary mb-0">Đánh giá thực tế từ hội viên và phản hồi trực tiếp từ chủ quán</p>
             </div>
-            <a href="<?= e(url('hoi_vien/dashboard.php#viet-danh-gia')) ?>" class="btn btn-lounge-outline btn-sm px-3 review-cta-btn">
-                <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>Viết đánh giá của bạn
+            <a href="<?= e(url('hoi_vien/dashboard.php#viet-danh-gia')) ?>" class="btn btn-outline-warning btn-sm px-3 review-cta-btn">
+                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Viết đánh giá của bạn
             </a>
         </div>
 
         <?php if ($reviews === []): ?>
-            <div class="lounge-card p-4 text-center text-secondary">Chưa có đánh giá nào.</div>
+            <div class="cyber-card p-4 text-center text-secondary">Chưa có đánh giá nào.</div>
         <?php else: ?>
             <div class="row g-4">
                 <?php foreach ($reviews as $rv): ?>
@@ -1825,49 +1419,49 @@ $reviews = $pdo->query(
                         : $findImgFile((string) ($rv['avatar_mau'] ?? ''));
                     ?>
                     <div class="col-12 col-md-6">
-                        <div class="lounge-card p-4 h-100 d-flex flex-column">
+                        <div class="cyber-card p-4 h-100 d-flex flex-column">
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <?php if ($avatarPath !== ''): ?>
                                     <img src="<?= e(url($avatarPath)) ?>"
                                          alt="<?= e($rv['ten_hien_thi']) ?>"
-                                         loading="lazy" decoding="async"
-                                         data-fallback-initial="<?= e(mb_substr((string) $rv['ten_hien_thi'], 0, 1)) ?>"
-                                         class="rounded-circle review-avatar-lg">
+                                         class="rounded-circle object-fit-cover border border-info border-opacity-50 flex-shrink-0"
+                                         style="width: 56px; height: 56px;">
                                 <?php else: ?>
-                                    <div class="rounded-circle fw-semibold d-flex align-items-center justify-content-center review-avatar-fallback">
+                                    <div class="rounded-circle bg-primary bg-opacity-25 text-info fw-bold d-flex align-items-center justify-content-center border border-info border-opacity-50 flex-shrink-0"
+                                         style="width: 56px; height: 56px;">
                                         <?= e(mb_substr((string) $rv['ten_hien_thi'], 0, 1)) ?>
                                     </div>
                                 <?php endif; ?>
                                 <div class="min-w-0">
-                                    <div class="fw-semibold text-truncate" style="color: var(--text-main);"><?= e($rv['ten_hien_thi']) ?></div>
+                                    <div class="fw-bold text-white text-truncate"><?= e($rv['ten_hien_thi']) ?></div>
                                     <?php if (!empty($rv['nhan_danh_hieu'])): ?>
-                                        <div class="small text-accent text-truncate"><?= e($rv['nhan_danh_hieu']) ?></div>
+                                        <div class="small text-info text-truncate"><?= e($rv['nhan_danh_hieu']) ?></div>
                                     <?php endif; ?>
                                 </div>
                             </div>
 
-                            <div class="review-stars mb-2" aria-label="<?= (int) $rv['so_sao'] ?> trên 5 sao">
+                            <div class="text-warning small mb-2">
                                 <?php for ($s = 0; $s < (int) $rv['so_sao']; $s++): ?>
-                                    <i class="bi bi-star-fill" aria-hidden="true"></i>
+                                    <i class="bi bi-star-fill"></i>
                                 <?php endfor; ?>
                             </div>
 
-                            <p class="review-quote mb-0 flex-grow-1">
+                            <p class="text-secondary small mb-0 flex-grow-1" style="line-height: 1.6;">
                                 &ldquo;<?= e($rv['noi_dung']) ?>&rdquo;
                             </p>
 
                             <?php if (!empty($rv['phan_hoi_admin'])): ?>
                                 <?php $ownerAvt = $findImgFile('owner-avatar') ?: $findImgFile('hero-cyber'); ?>
-                                <div class="reply-row small">
+                                <div class="reply-box mt-3 small">
                                     <div class="d-flex align-items-center gap-2 mb-1">
                                         <?php if ($ownerAvt !== ''): ?>
                                             <img src="<?= e(url($ownerAvt)) ?>" alt="<?= e($tenQuan) ?>" class="reply-avatar">
                                         <?php endif; ?>
-                                        <span class="fw-semibold text-accent">
-                                            <?= e($tenQuan) ?> phản hồi
+                                        <span class="fw-semibold" style="color: var(--cyan);">
+                                            Phản hồi từ <?= e($tenQuan) ?>:
                                         </span>
                                     </div>
-                                    <div style="color: var(--text-sub); line-height: 1.55;"><?= e($rv['phan_hoi_admin']) ?></div>
+                                    <div style="color: var(--text-sub);"><?= e($rv['phan_hoi_admin']) ?></div>
                                 </div>
                             <?php endif; ?>
                         </div>
@@ -1883,46 +1477,47 @@ $reviews = $pdo->query(
     <div class="container">
         <div class="row g-4 align-items-center">
             <div class="col-lg-6">
-                <h2 class="h4 fw-semibold mb-3" style="font-family: var(--font-display); color: var(--text-main);">
-                    <i class="bi bi-controller text-accent me-2" aria-hidden="true"></i><?= e($tenQuan) ?>
+                <h2 class="h4 fw-bold text-white mb-3">
+                    <i class="bi bi-controller text-primary me-2"></i><?= e($tenQuan) ?>
                 </h2>
                 <?php if ($diaChi !== ''): ?>
-                    <p class="text-secondary mb-2"><i class="bi bi-geo-alt text-accent me-2" aria-hidden="true"></i>Địa chỉ: <span style="color: var(--text-sub);"><?= e($diaChi) ?></span></p>
+                    <p class="text-secondary mb-2"><i class="bi bi-geo-alt text-info me-2"></i>Địa chỉ: <span class="text-light"><?= e($diaChi) ?></span></p>
                 <?php endif; ?>
-                <p class="text-secondary mb-2"><i class="bi bi-clock text-accent me-2" aria-hidden="true"></i>Giờ mở cửa: <span style="color: var(--text-sub);"><?= e($gioMoCua) ?></span></p>
+                <p class="text-secondary mb-2"><i class="bi bi-clock text-info me-2"></i>Giờ mở cửa: <span class="text-light"><?= e($gioMoCua) ?></span></p>
                 <?php if ($soDienThoai !== ''): ?>
-                    <p class="text-secondary mb-3"><i class="bi bi-telephone text-accent me-2" aria-hidden="true"></i>Hotline: <a href="<?= e($telHref) ?>" class="text-accent fw-semibold text-decoration-none tabular-nums"><?= e($soDienThoai) ?></a></p>
+                    <p class="text-secondary mb-3"><i class="bi bi-telephone text-info me-2"></i>Hotline: <a href="<?= e($telHref) ?>" class="text-info fw-semibold text-decoration-none"><?= e($soDienThoai) ?></a></p>
                 <?php endif; ?>
 
                 <div class="d-flex flex-wrap gap-2 mt-3">
                     <?php if ($telHref !== ''): ?>
                         <a href="<?= e($telHref) ?>" class="btn btn-call-green btn-sm px-3 py-2">
-                            <i class="bi bi-telephone-fill me-2" aria-hidden="true"></i>Gọi ngay
+                            <i class="bi bi-telephone-fill me-1"></i>Gọi ngay
                         </a>
                     <?php endif; ?>
                     <?php if ($linkZalo !== ''): ?>
                         <a href="<?= e($linkZalo) ?>" target="_blank" rel="noopener" class="btn btn-footer-ghost btn-sm px-3 py-2">
-                            <i class="bi bi-chat-dots me-2" aria-hidden="true"></i>Chat Zalo
+                            <i class="bi bi-chat-dots-fill me-1"></i>Chat Zalo
                         </a>
                     <?php endif; ?>
                     <a href="<?= e(url('hoi_vien/login.php')) ?>" class="btn btn-footer-ghost btn-sm px-3 py-2">
-                        <i class="bi bi-person-circle me-2" aria-hidden="true"></i>Đăng nhập Hội viên
+                        <i class="bi bi-person-circle me-1"></i>Đăng nhập Hội viên
                     </a>
                     <a href="<?= e(url('login.php')) ?>" class="btn btn-footer-ghost btn-sm px-3 py-2">
-                        <i class="bi bi-shield-lock me-2" aria-hidden="true"></i>Cổng Quản trị
+                        <i class="bi bi-shield-lock me-1"></i>Cổng Quản trị
                     </a>
                 </div>
                 <div class="small text-secondary mt-3">&copy; 2026 <?= e($tenQuan) ?> <span class="mx-1">|</span> <?= e($diaChi) ?></div>
+                
             </div>
 
             <div class="col-lg-6">
                 <?php if ($hasValidMap): ?>
-                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden map-frame-wrap">
+                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden border border-secondary border-opacity-25 map-frame-wrap">
                         <iframe src="<?= e($googleMapsEmbed) ?>" title="Bản đồ chỉ đường <?= e($tenQuan) ?>" style="border:0;" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 <?php else: ?>
-                    <div class="lounge-card p-4 text-center text-secondary small">
-                        <i class="bi bi-map fs-2 text-accent d-block mb-2" aria-hidden="true"></i>
+                    <div class="cyber-card p-4 text-center text-secondary small">
+                        <i class="bi bi-map fs-2 text-info d-block mb-2" aria-hidden="true"></i>
                         Chủ quán có thể gắn link Google Maps trong mục <strong>Admin / Cài đặt hệ thống</strong> để hiển thị bản đồ chỉ đường tại đây.
                     </div>
                 <?php endif; ?>
@@ -1931,57 +1526,16 @@ $reviews = $pdo->query(
     </div>
 </footer>
 
-<?php if ($telHref !== '' || $linkZalo !== ''): ?>
-    <div class="floating-contact" aria-label="Liên hệ nhanh">
-        <?php if ($telHref !== ''): ?>
-            <a href="<?= e($telHref) ?>" class="floating-contact-btn is-call" aria-label="Gọi hotline">
-                <i class="bi bi-telephone-fill" aria-hidden="true"></i>
-                <span class="d-none d-sm-inline">Hotline</span>
-            </a>
-        <?php endif; ?>
-        <?php if ($linkZalo !== ''): ?>
-            <a href="<?= e($linkZalo) ?>" target="_blank" rel="noopener" class="floating-contact-btn is-zalo" aria-label="Chat Zalo">
-                <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
-                <span class="d-none d-sm-inline">Zalo</span>
-            </a>
-        <?php endif; ?>
-    </div>
-<?php endif; ?>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-// Mở rộng danh sách game ẩn trong tab khu vực
-document.querySelectorAll('[data-expand-games]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-        const list = this.closest('.game-tag-list');
-        if (!list) return;
-        list.querySelectorAll('.game-tag-extra').forEach(function (tag) {
-            tag.classList.remove('d-none');
-        });
-        this.remove();
-    });
-});
-// Chuyển tab khu vực phòng máy
-document.querySelectorAll('.zone-tab-btn').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-        const targetId = this.dataset.zoneTab;
-        document.querySelectorAll('.zone-tab-btn').forEach(function (t) {
-            const isActive = t.dataset.zoneTab === targetId;
-            t.classList.toggle('active', isActive);
-            t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        });
-        document.querySelectorAll('.zone-panel').forEach(function (panel) {
-            panel.classList.toggle('d-none', panel.dataset.cardKv !== targetId);
-        });
-    });
-});
-
 document.querySelectorAll('.filter-menu-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
         document.querySelectorAll('.filter-menu-btn').forEach(function (b) {
-            b.classList.remove('active');
+            b.classList.remove('btn-primary', 'active');
+            b.classList.add('btn-outline-light');
         });
-        this.classList.add('active');
+        this.classList.remove('btn-outline-light');
+        this.classList.add('btn-primary', 'active');
 
         const cat = this.dataset.cat;
         document.querySelectorAll('.menu-item').forEach(function (card) {
@@ -2022,28 +1576,16 @@ document.querySelectorAll('.filter-menu-btn').forEach(function (btn) {
                         if (totalEl) totalEl.textContent = String(tong);
                     }
 
-                    const tabCount = document.querySelector('[data-tab-count-kv="' + id + '"]');
-                    if (tabCount) tabCount.textContent = String(trong);
-
-                    const boardRow = document.querySelector('[data-board-kv="' + id + '"]');
-                    if (boardRow) {
-                        const dot = boardRow.querySelector('.board-dot');
-                        const freeNum = boardRow.querySelector('.board-free-num');
-                        const totalNum = boardRow.querySelector('.board-total-num');
-                        if (dot) dot.className = 'board-dot ' + statusCls;
-                        if (freeNum) freeNum.textContent = String(trong);
-                        if (totalNum) totalNum.textContent = '/' + String(tong);
+                    const heroZoneStatus = document.getElementById('heroZoneStatus');
+                    if (heroZoneStatus && heroZoneStatus.dataset.heroZoneId === id) {
+                        heroZoneStatus.textContent = trong > 0 ? ('Trống ' + trong + '/' + tong + ' máy') : 'Hết máy trống';
                     }
                 });
 
                 const heroTrongEl = document.getElementById('heroMayTrong');
                 const heroTongEl = document.getElementById('heroTongMay');
-                const boardFreeEl = document.getElementById('heroBoardFree');
-                const boardTotalEl = document.getElementById('heroBoardTotal');
                 if (heroTrongEl) heroTrongEl.textContent = String(sumTrong);
                 if (heroTongEl) heroTongEl.textContent = String(sumTong);
-                if (boardFreeEl) boardFreeEl.textContent = String(sumTrong);
-                if (boardTotalEl) boardTotalEl.textContent = String(sumTong);
             })
             .catch(function () {});
     }
@@ -2051,24 +1593,41 @@ document.querySelectorAll('.filter-menu-btn').forEach(function (btn) {
     setInterval(refreshEmptyPcs, 15000);
 })();
 
-// Fallback khi ảnh bị lỗi 404 / thiếu file (không hiện icon ảnh vỡ)
-document.querySelectorAll('img[data-fallback-icon]').forEach(function (img) {
-    img.addEventListener('error', function () {
-        const icon = document.createElement('i');
-        icon.className = 'bi ' + this.dataset.fallbackIcon + ' text-secondary fs-3';
-        icon.setAttribute('aria-hidden', 'true');
-        this.replaceWith(icon);
-    }, { once: true });
-});
+// Hiệu ứng 3D tilt mượt theo chuột (chỉ bật khi có chuột và không bật reduced motion)
+(function () {
+    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canTilt) return;
 
-document.querySelectorAll('img[data-fallback-initial]').forEach(function (img) {
-    img.addEventListener('error', function () {
-        const badge = document.createElement('div');
-        badge.className = 'rounded-circle fw-semibold d-flex align-items-center justify-content-center review-avatar-fallback';
-        badge.textContent = this.dataset.fallbackInitial || '?';
-        this.replaceWith(badge);
-    }, { once: true });
-});
+    const maxDeg = 7;
+    document.querySelectorAll('.tilt-3d').forEach(function (card) {
+        let rafId = 0;
+
+        card.addEventListener('pointermove', function (e) {
+            const rect = card.getBoundingClientRect();
+            const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+            const ry = (px - 0.5) * (maxDeg * 2);
+            const rx = (0.5 - py) * (maxDeg * 2);
+
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(function () {
+                card.classList.add('is-tilting');
+                card.style.setProperty('--mx', (px * 100).toFixed(2) + '%');
+                card.style.setProperty('--my', (py * 100).toFixed(2) + '%');
+                card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+                card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+            });
+        });
+
+        card.addEventListener('pointerleave', function () {
+            if (rafId) cancelAnimationFrame(rafId);
+            card.classList.remove('is-tilting');
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+        });
+    });
+})();
 </script>
 </body>
 </html>
