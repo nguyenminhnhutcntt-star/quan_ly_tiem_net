@@ -71,6 +71,8 @@ require __DIR__ . '/_header.php';
                     <li>Tiền cọc bằng 1 giờ chơi, hoàn lại vào tài khoản khi bạn nhận máy.</li>
                     <li>Hủy trước giờ hẹn ít nhất <?= DatMayService::PHUT_HUY_MIEN_PHI ?> phút được hoàn cọc.</li>
                     <li>Đến trễ quá <?= DatMayService::PHUT_CHO_TRE ?> phút sẽ mất cọc.</li>
+                    <li>Trước giờ hẹn máy vẫn có thể có khách khác, phiên đó tự khóa trước giờ hẹn <?= DatMayService::PHUT_KHOA_TRUOC ?> phút.</li>
+                    <li>Máy đang có người chơi chỉ đặt được giờ đến sau ít nhất <?= DatMayService::PHUT_DAT_MAY_BAN ?> phút.</li>
                 </ul>
             </div>
         </div>

@@ -96,6 +96,15 @@ apiRun(static function (PDO $pdo): void {
         $warningMessage = 'Gói combo của bạn sắp hết thời lượng (còn ~' . $phutConLai . ' phút).';
     }
 
+    $nhuongMay = (new DatMayService($pdo))->canhBaoNhuongMay($phien);
+    if ($nhuongMay && $nhuongMay['khoa']) {
+        $locked = true;
+        $lockReason = $nhuongMay['thong_bao'];
+    } elseif ($nhuongMay) {
+        $lowBalanceWarning = true;
+        $warningMessage = trim($nhuongMay['thong_bao'] . ' ' . $warningMessage);
+    }
+
     // Lấy trạng thái đơn gọi món trong phiên để client/goi_mon.php cập nhật real-time
     $stmtOrders = $pdo->prepare('SELECT id, trang_thai FROM don_hang WHERE phien_choi_id = ? ORDER BY id DESC');
     $stmtOrders->execute([(int) $phien['id']]);

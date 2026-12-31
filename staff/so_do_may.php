@@ -222,7 +222,7 @@ require ROOT_PATH . '/includes/header.php';
 
 <!-- Cảnh báo phiên treo / mất heartbeat -->
 <div id="hungSessionAlert" class="<?= empty($canhBaoTreo) ? 'd-none' : '' ?> alert alert-warning shadow-sm">
-    <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Cảnh báo phiên treo / mất kết nối:</div>
+    <div class="fw-semibold mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Cảnh báo cần xử lý:</div>
     <ul class="mb-0 ps-3 small" id="hungSessionList">
         <?php foreach ($canhBaoTreo as $warn): ?>
             <li><?= e($warn['message']) ?></li>

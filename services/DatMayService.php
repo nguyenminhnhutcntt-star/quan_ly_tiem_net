@@ -2,7 +2,9 @@
 
 class DatMayService
 {
-    public const PHUT_GIU_TRUOC = 60;
+    public const PHUT_CANH_BAO = 15;
+    public const PHUT_KHOA_TRUOC = 5;
+    public const PHUT_DAT_MAY_BAN = 30;
     public const PHUT_CHO_TRE = 15;
     public const PHUT_HUY_MIEN_PHI = 30;
     public const GIO_DAT_TOI_DA = 24;
@@ -56,8 +58,13 @@ class DatMayService
             if (!$may || $may['trang_thai'] === 'bao_tri') {
                 throw new RuntimeException('Máy này hiện không nhận đặt trước.');
             }
-            if ($may['trang_thai'] === 'dang_su_dung' && $gio < time() + self::PHUT_GIU_TRUOC * 60) {
-                throw new RuntimeException('Máy đang có người chơi, vui lòng chọn giờ đến sau ít nhất 1 tiếng hoặc chọn máy khác.');
+            if ($may['trang_thai'] === 'dang_su_dung') {
+                if ($gio < time() + self::PHUT_DAT_MAY_BAN * 60) {
+                    throw new RuntimeException('Máy đang có người chơi, vui lòng chọn giờ đến sau ít nhất ' . self::PHUT_DAT_MAY_BAN . ' phút hoặc chọn máy khác.');
+                }
+                if ($this->comboKetThuc($mayId) > $gio - self::PHUT_KHOA_TRUOC * 60) {
+                    throw new RuntimeException('Máy đang chạy gói combo đến sát giờ đó, vui lòng chọn giờ muộn hơn hoặc máy khác.');
+                }
             }
             if ($this->layDonCho('may_id', $mayId)) {
                 throw new RuntimeException('Máy này đã có người đặt.');
@@ -138,17 +145,89 @@ class DatMayService
     /**
      * Gọi bên trong transaction mở máy hoặc chuyển máy.
      */
-    public function kiemTraGiuMay(int $mayId, ?int $hoiVienId): void
+    public function kiemTraGiuMay(int $mayId, ?int $hoiVienId, ?int $comboKetThuc = null): void
     {
         $this->xuLyQuaHan();
 
         $don = $this->layDonCho('may_id', $mayId);
-        if ($don
-            && (int) $don['hoi_vien_id'] !== (int) $hoiVienId
-            && strtotime($don['gio_den']) - time() <= self::PHUT_GIU_TRUOC * 60
-        ) {
-            throw new RuntimeException('Máy đã được đặt trước lúc ' . date('H:i', strtotime($don['gio_den'])) . '.');
+        if (!$don || (int) $don['hoi_vien_id'] === (int) $hoiVienId) {
+            return;
         }
+
+        $gioDen = strtotime($don['gio_den']);
+        if ($gioDen - time() <= self::PHUT_CANH_BAO * 60) {
+            throw new RuntimeException('Máy đã được đặt trước lúc ' . date('H:i', $gioDen) . '.');
+        }
+        if ($comboKetThuc !== null && $comboKetThuc > $gioDen - self::PHUT_KHOA_TRUOC * 60) {
+            throw new RuntimeException('Máy được đặt trước lúc ' . date('H:i', $gioDen) . ', gói combo này dài quá giờ đó. Hãy tính theo giờ hoặc chọn máy khác.');
+        }
+    }
+
+    /**
+     * Lịch khách đặt trước mà phiên đang chơi phải nhường máy.
+     * Đơn quá hạn vẫn tính để phiên đã bị khóa không bị tính giờ trở lại.
+     *
+     * @return array{gio_den: int, gio_khoa: int}|null
+     */
+    public function lichNhuongMay(array $phien): ?array
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT d.gio_den
+             FROM phien_choi p
+             INNER JOIN dat_may d ON d.may_id = p.may_id
+             WHERE p.id = ? AND d.trang_thai IN ('cho_den', 'qua_han')
+               AND d.gio_den > p.gio_bat_dau AND d.hoi_vien_id <> COALESCE(p.hoi_vien_id, 0)
+             ORDER BY d.gio_den
+             LIMIT 1"
+        );
+        $stmt->execute([(int) ($phien['id'] ?? $phien['phien_id'])]);
+        $gioDen = $stmt->fetchColumn();
+        if ($gioDen === false) {
+            return null;
+        }
+
+        $gioDen = strtotime($gioDen);
+
+        return ['gio_den' => $gioDen, 'gio_khoa' => $gioDen - self::PHUT_KHOA_TRUOC * 60];
+    }
+
+    /**
+     * @return array{khoa: bool, thong_bao: string}|null null khi chưa đến lúc cảnh báo
+     */
+    public function canhBaoNhuongMay(array $phien): ?array
+    {
+        $lich = $this->lichNhuongMay($phien);
+        if (!$lich || time() < $lich['gio_den'] - self::PHUT_CANH_BAO * 60) {
+            return null;
+        }
+
+        $gioDen = date('H:i', $lich['gio_den']);
+        if (time() >= $lich['gio_khoa']) {
+            return [
+                'khoa'      => true,
+                'thong_bao' => 'Máy đã được giữ cho khách đặt trước lúc ' . $gioDen . '. Phiên của bạn đã dừng tính giờ, vui lòng đến quầy thanh toán.',
+            ];
+        }
+
+        return [
+            'khoa'      => false,
+            'thong_bao' => 'Máy sẽ được dọn dẹp để phục vụ khách đã đặt trước lúc ' . $gioDen
+                . '. Vui lòng lưu game và kết thúc phiên trước ' . date('H:i', $lich['gio_khoa']) . '.',
+        ];
+    }
+
+    private function comboKetThuc(int $mayId): int
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT p.gio_bat_dau, bg.thoi_luong_goi_phut
+             FROM phien_choi p
+             INNER JOIN bang_gia bg ON bg.id = p.bang_gia_id
+             WHERE p.may_id = ? AND p.trang_thai = 'dang_choi' AND p.loai_phien = 'goi_combo'"
+        );
+        $stmt->execute([$mayId]);
+        $phien = $stmt->fetch();
+
+        return $phien ? strtotime($phien['gio_bat_dau']) + (int) $phien['thoi_luong_goi_phut'] * 60 : 0;
     }
 
     public function nhanMay(int $hoiVienId, int $nhanVienId): void

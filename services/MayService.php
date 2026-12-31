@@ -64,12 +64,6 @@ class MayService
                 throw new RuntimeException('Khu vực của máy này đang ngưng hoạt động.');
             }
 
-            $datMay = new DatMayService($this->pdo);
-            $datMay->kiemTraGiuMay($mayId, $loaiKhach === 'hoi_vien' ? $hoiVienId : null);
-            if ($loaiKhach === 'hoi_vien' && $hoiVienId) {
-                $datMay->nhanMay($hoiVienId, $nvMoId);
-            }
-
             // 2) Kiểm tra hội viên nếu là khách hội viên
             if ($loaiKhach === 'hoi_vien') {
                 if (!$hoiVienId || $hoiVienId <= 0) {
@@ -139,6 +133,16 @@ class MayService
                 }
                 $bangGiaId = (int) $rule['id'];
                 $donGiaSnapshot = (float) $rule['don_gia'];
+            }
+
+            $datMay = new DatMayService($this->pdo);
+            $datMay->kiemTraGiuMay(
+                $mayId,
+                $hoiVienId,
+                $loaiPhien === 'goi_combo' ? time() + (int) $selectedCombo['thoi_luong_goi_phut'] * 60 : null
+            );
+            if ($hoiVienId) {
+                $datMay->nhanMay($hoiVienId, $nvMoId);
             }
 
             // 4) Tạo phiên chơi
@@ -221,7 +225,13 @@ class MayService
                 throw new RuntimeException('Máy đích không trống hoặc đang bảo trì.');
             }
 
-            (new DatMayService($this->pdo))->kiemTraGiuMay($mayMoiId, (int) $phien['hoi_vien_id'] ?: null);
+            $comboKetThuc = null;
+            if ($phien['loai_phien'] === 'goi_combo') {
+                $stmtCombo = $this->pdo->prepare('SELECT thoi_luong_goi_phut FROM bang_gia WHERE id = ?');
+                $stmtCombo->execute([(int) $phien['bang_gia_id']]);
+                $comboKetThuc = strtotime($phien['gio_bat_dau']) + (int) $stmtCombo->fetchColumn() * 60;
+            }
+            (new DatMayService($this->pdo))->kiemTraGiuMay($mayMoiId, (int) $phien['hoi_vien_id'] ?: null, $comboKetThuc);
 
             $this->pdo->prepare("UPDATE may SET trang_thai = 'trong' WHERE id = ?")
                 ->execute([$mayCuId]);
@@ -257,6 +267,10 @@ class MayService
     {
         $startTs = strtotime((string) $phien['gio_bat_dau']);
         $nowTs = time();
+        $lich = (new DatMayService($this->pdo))->lichNhuongMay($phien);
+        if ($lich) {
+            $nowTs = min($nowTs, $lich['gio_khoa']);
+        }
         $soGiay = $startTs !== false ? max(0, $nowTs - $startTs) : 0;
         $soPhutChoi = $soGiay > 0 ? (int) ceil($soGiay / 60) : 0;
 
@@ -563,7 +577,9 @@ class MayService
             $matKetNoi = $phutMat >= $heartbeatTimeoutPhut;
             $quaTran = $gioDaChoi >= $tranGioToiDa;
 
-            if (!$matKetNoi && !$quaTran) {
+            $nhuongMay = (new DatMayService($this->pdo))->canhBaoNhuongMay($row);
+
+            if (!$matKetNoi && !$quaTran && !$nhuongMay) {
                 continue;
             }
 
@@ -573,6 +589,12 @@ class MayService
             }
             if ($quaTran) {
                 $reasons[] = sprintf('Vượt trần %d giờ (>= %d giờ)', $gioDaChoi, $tranGioToiDa);
+            }
+
+            if ($nhuongMay) {
+                $lich = (new DatMayService($this->pdo))->lichNhuongMay($row);
+                $reasons[] = 'Khách đặt trước đến lúc ' . date('H:i', $lich['gio_den'])
+                    . ($nhuongMay['khoa'] ? ' - máy đã khóa, tắt máy thanh toán ngay' : ' - nhắc khách kết thúc');
             }
 
             $warnings[] = [

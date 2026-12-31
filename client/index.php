@@ -211,6 +211,15 @@ if ($may['trang_thai'] === 'bao_tri') {
         $lowBalanceWarning = true;
         $warningMessage = 'Gói combo của bạn sắp hết thời lượng (còn ~' . $phutConLai . ' phút).';
     }
+
+    $nhuongMay = (new DatMayService($pdo))->canhBaoNhuongMay($phien);
+    if ($nhuongMay && $nhuongMay['khoa']) {
+        $locked = true;
+        $lockReason = $nhuongMay['thong_bao'];
+    } elseif ($nhuongMay) {
+        $lowBalanceWarning = true;
+        $warningMessage = trim($nhuongMay['thong_bao'] . ' ' . $warningMessage);
+    }
 }
 
 // Bảng giá khu vực hiện tại để xem nhanh
